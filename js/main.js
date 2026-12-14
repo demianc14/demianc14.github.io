@@ -85,45 +85,6 @@ function initLightbox() {
   dlg.addEventListener('close', () => { img.src = 'data:,'; const back = group[index]; requestAnimationFrame(() => back?.focus()); });
 }
 
-/* ---------- pestañas accesibles (plantilla) ---------- */
-function buildTabs(groupId, label, items, renderPanel) {
-  const wrap = el('div', { class: 'projects-tabs', 'data-group': groupId });
-  const header = el('div', { class: 'tabs-header', role: 'tablist', 'aria-label': label });
-  wrap.append(header);
-  const buttons = [];
-  items.forEach((item, i) => {
-    const tabId = `${groupId}-tab-${item.id}`;
-    const panelId = `${groupId}-panel-${item.id}`;
-    const btn = el('button', { class: 'tab-button', type: 'button', role: 'tab', id: tabId, 'aria-controls': panelId,
-      'aria-selected': i === 0 ? 'true' : 'false', tabindex: i === 0 ? '0' : '-1' }, item.tab);
-    const panel = el('div', { class: 'tab-panel', id: panelId, role: 'tabpanel', 'aria-labelledby': tabId, tabindex: '0' }, renderPanel(item));
-    if (i !== 0) panel.hidden = true;
-    header.append(btn);
-    wrap.append(panel);
-    buttons.push(btn);
-  });
-  const select = (btn) => {
-    buttons.forEach((b) => {
-      const on = b === btn;
-      b.setAttribute('aria-selected', String(on));
-      b.tabIndex = on ? 0 : -1;
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
-    });
-  };
-  buttons.forEach((btn, i) => {
-    btn.addEventListener('click', () => select(btn));
-    btn.addEventListener('keydown', (e) => {
-      const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 };
-      if (!(e.key in keys)) return;
-      e.preventDefault();
-      const next = buttons[(keys[e.key] + buttons.length) % buttons.length];
-      select(next);
-      next.focus();
-    });
-  });
-  return wrap;
-}
-
 /* ---------- carrusel (scroll-snap, botones y teclado; sin autoplay) ---------- */
 const pad2 = (n) => String(n).padStart(2, '0');
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -167,7 +128,7 @@ function carousel(root, { id, title, logo, label, cards }) {
 }
 
 /* ---------- tarjeta "pantalla" y diálogo de detalle ---------- */
-function screenCard({ n, logo, title, line, tags: tagList, media, actions, onDetail }) {
+function screenCard({ n, logo, title, course, line, tags: tagList, media, actions, onDetail }) {
   const detailBtn = el('button', { type: 'button', class: 'btn btn-outline btn-small' }, 'Details');
   detailBtn.addEventListener('click', () => onDetail(detailBtn));
   return el('article', { class: 'screen-card' },
@@ -175,6 +136,7 @@ function screenCard({ n, logo, title, line, tags: tagList, media, actions, onDet
       el('span', { class: 'screen-n', 'aria-hidden': 'true' }, pad2(n))),
     el('div', { class: 'screen-body' },
       el('div', { class: 'screen-top' }, logo, el('h4', {}, title)),
+      course ? el('p', { class: 'screen-course' }, course) : null,
       line ? el('p', { class: 'screen-line' }, line) : null,
       tagList && tagList.length ? el('div', { class: 'tag-list' }, tagList.map((t) => el('span', { class: 'tag' }, t))) : null,
       el('div', { class: 'screen-actions' }, detailBtn, actions)));
@@ -235,61 +197,64 @@ function renderProjects(projects) {
   carousel(root, { id: 'personal', title: 'Personal Projects', logo: { logo: 'github.svg' }, cards });
 }
 
-/* ---------- curso IIN 2002 ---------- */
+/* ---------- proyectos del curso IIN 2002 (Power BI y Excel) ---------- */
 function publishNote(cw, interactive) {
   return interactive
-    ? el('p', { class: 'publish-note' }, el('strong', {}, 'Publish to Web: '), cw.publish_note)
-    : el('p', { class: 'publish-note blocked' }, el('strong', {}, 'Interactive version: '), cw.blocked_note);
+    ? el('p', { class: 'publish-note' }, el('strong', {}, 'Publish to Web'), cw.publish_note)
+    : el('p', { class: 'publish-note blocked' }, el('strong', {}, 'Interactive version'), cw.blocked_note);
 }
-function pbiActions(item) {
-  return el('div', { class: 'project-actions' },
-    item.interactive ? ext(item.interactive, 'View interactive dashboard', 'btn btn-primary') : null,
-    item.pbix ? el('a', { href: item.pbix, class: 'btn btn-outline', download: true }, 'Download .pbix') : null,
-    !item.pbix && item.pbix_note ? el('span', { class: 'publish-note blocked', style: 'margin-top:0' }, item.pbix_note) : null);
+const excelViewer = (item) => `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(SITE_URL + item.xlsx)}`;
+function courseActions(item, kind, small) {
+  const sz = small ? ' btn-small' : '';
+  if (kind === 'excel') {
+    return [ext(excelViewer(item), 'View Excel file', `btn btn-primary${sz}`),
+      el('a', { href: item.xlsx, class: `btn btn-outline${sz}`, download: true }, 'Download .xlsx')];
+  }
+  return [item.interactive ? ext(item.interactive, small ? 'Interactive' : 'View interactive dashboard', `btn btn-primary${sz}`) : null,
+    item.pbix ? el('a', { href: item.pbix, class: `btn btn-outline${sz}`, download: true }, 'Download .pbix') : null];
 }
-function shotsBlock(item) {
-  if (item.shots.length) return el('div', { class: 'screenshots' }, item.shots.map(courseShot));
-  return el('div', { class: 'screenshots' }, el('div', { class: 'shot-missing' }, todo(item.missing_shot || 'screenshot')));
-}
-function header(item) {
-  return el('div', { class: 'project-header' },
-    el('h3', {}, item.title),
+function courseDetail(item, kind, cw) {
+  return el('article', { class: 'detail-content' },
+    el('div', { class: 'detail-head' },
+      kind === 'excel' ? logoMark({ monogram: 'XL', name: 'Excel' }) : logoMark({ logo: 'powerbi.svg', name: 'Power BI', size: 36 }),
+      el('h3', { id: 'detailTitle' }, item.title)),
+    el('p', { class: 'screen-course' }, item.course_line),
     tags(item.tags),
     el('p', { class: 'es', lang: 'es' }, item.es),
     item.group ? el('p', { class: 'group-note' }, item.group) : null,
     el('p', { class: 'project-desc' }, item.description),
-    item.insights ? el('ul', { class: 'project-insights' }, item.insights.map((t) => el('li', {}, t))) : null,
-    item.crosslink ? el('p', {}, el('a', { href: item.crosslink.href }, `${item.crosslink.label} →`)) : null);
+    el('ul', { class: 'project-insights' }, item.insights.map((t) => el('li', {}, t))),
+    el('div', { class: 'screenshots' }, item.shots.map(courseShot)),
+    el('div', { class: 'project-actions' }, courseActions(item, kind, false),
+      !item.pbix && item.pbix_note ? el('span', { class: 'publish-note blocked inline' }, item.pbix_note) : null),
+    kind === 'excel'
+      ? el('p', { class: 'publish-note' }, el('strong', {}, 'Excel'), 'The viewer is Microsoft’s Office Online, which opens the file hosted on this site. Coursework file, no macros.')
+      : publishNote(cw, item.interactive));
 }
-function renderPowerBI(cw) {
-  return (item) => {
-    if (item.steps) {
-      return el('article', { class: 'project-card' }, header(item),
-        item.steps.map((s) => el('div', { class: 'series-step', id: `coursework-${s.id}` },
-          el('h4', {}, s.title),
-          el('p', { class: 'es', lang: 'es' }, s.es),
-          el('ul', { class: 'project-insights' }, s.insights.map((t) => el('li', {}, t))),
-          shotsBlock(s), pbiActions(s), publishNote(cw, s.interactive))));
-    }
-    return el('article', { class: 'project-card' }, header(item),
-      el('div', { class: 'project-body' }, shotsBlock(item), pbiActions(item), publishNote(cw, item.interactive)));
-  };
-}
-function renderExcel(item) {
-  const viewer = item.xlsx ? `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(SITE_URL + item.xlsx)}` : null;
-  return el('article', { class: 'project-card' }, header(item),
-    el('div', { class: 'project-body' }, shotsBlock(item),
-      el('div', { class: 'project-actions' },
-        viewer ? ext(viewer, 'View Excel file', 'btn btn-primary') : null,
-        item.xlsx ? el('a', { href: item.xlsx, class: 'btn btn-outline', download: true }, 'Download .xlsx') : todo(item.missing_file)),
-      el('p', { class: 'publish-note' }, el('strong', {}, 'Excel: '),
-        'The viewer is Microsoft’s Office Online, which opens the file hosted on this site. Coursework file, no macros.')));
-}
-function renderCoursework(cw) {
-  const pbi = document.getElementById('powerbiTabs');
-  const xl = document.getElementById('excelTabs');
-  if (pbi) pbi.replaceChildren(buildTabs('powerbi', 'Power BI reports', cw.powerbi, renderPowerBI(cw)));
-  if (xl) xl.replaceChildren(buildTabs('excel', 'Excel workbooks', cw.excel, renderExcel));
+function renderCourse(cw) {
+  const groups = [
+    { id: 'powerbi', root: 'powerbi-projects', title: 'Power BI Projects', logo: { logo: 'powerbi.svg' }, items: cw.powerbi, kind: 'pbi' },
+    { id: 'excel', root: 'excel-projects', title: 'Excel Projects', logo: { monogram: 'XL' }, items: cw.excel, kind: 'excel' },
+  ];
+  for (const g of groups) {
+    const root = document.getElementById(g.root);
+    if (!root) continue;
+    const cards = g.items.map((item, i) => {
+      const s = item.shots[0];
+      const [company, name] = item.title.includes(' – ') ? item.title.split(' – ') : ['', item.title];
+      return screenCard({
+        n: i + 1,
+        logo: g.kind === 'excel' ? logoMark({ monogram: 'XL', name: 'Excel', cls: 'logo-mark small' }) : logoMark({ logo: 'powerbi.svg', name: 'Power BI', size: 28, cls: 'logo-mark small' }),
+        title: name,
+        line: [company, item.group ? 'Group project (Group 8)' : null].filter(Boolean).join(' · '),
+        course: item.course_line,
+        media: cardMedia(`${IMG}${s.img}-thumb.webp`, s.alt, 640, 360),
+        actions: courseActions(item, g.kind, true),
+        onDetail: (opener) => openDetail(courseDetail(item, g.kind, cw), opener),
+      });
+    });
+    carousel(root, { id: g.id, title: g.title, logo: g.logo, cards });
+  }
 }
 
 /* ---------- logos ---------- */
@@ -392,8 +357,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     const data = await loadJSON('data/projects.json');
     renderProjects(data.projects);
-    renderCoursework(data.coursework);
-  } catch (err) { showError('personal-projects', err); showError('powerbiTabs', err); }
+    renderCourse(data.coursework);
+  } catch (err) { showError('personal-projects', err); showError('powerbi-projects', err); }
   try {
     renderSkills(await loadJSON('data/skills.json'));
   } catch (err) { showError('toolGrid', err); }
