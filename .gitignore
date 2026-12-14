@@ -1,0 +1,14 @@
+.DS_Store
+*.docx
+*.tex
+# documentos privados del proyecto
+CLAUDE.md
+HANDOFF.md
+CONTEXTO.md
+PROMPTS.md
+AUDITORIA.md
+RESPUESTAS_AUDITORIA.md
+PLAN.md
+INVENTARIO_PERSONAL.md
+# el CV no entra en git hasta tener la versión corregida (ver TODO.md)
+downloads/CV_*.pdf
