@@ -1,0 +1,233 @@
+{
+  "source": "HANDOFF.md §5 (14 Dec 2026)",
+  "certificates": [
+    {
+      "name": "Power BI Fundamentals",
+      "issuer": "DataCamp",
+      "date": "2026-12-10",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/track/4303fad63aae6746eb24c6da3e8909088259c824",
+      "display_date": "Dec 2026",
+      "kind": "DataCamp Skill Track",
+      "featured": true
+    },
+    {
+      "name": "Containerization and Virtualization",
+      "issuer": "DataCamp",
+      "date": "2026-12-08",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/track/b2abfd73c6acd5824ffdc19c6a146f66f5eecd5c",
+      "display_date": "Dec 2026",
+      "kind": "DataCamp Skill Track",
+      "featured": true
+    },
+    {
+      "name": "GitHub Foundations",
+      "issuer": "DataCamp",
+      "date": "2026-10-28",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/track/93edf9aad61c0a9a43bd20cb58e7a77c51bd685e",
+      "display_date": "Oct 2026",
+      "kind": "DataCamp Skill Track",
+      "featured": true,
+      "note": "DataCamp track built with GitHub; not the official GitHub certification"
+    },
+    {
+      "name": "Case Study: Analyzing Customer Churn in Power BI",
+      "issuer": "DataCamp",
+      "date": "2026-12-10",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/6e872f3f8e5bfd06c2f9b13621bf1f5ccd20f103",
+      "display_date": "Dec 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "Introduction to DAX in Power BI",
+      "issuer": "DataCamp",
+      "date": "2026-12-09",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/44a4a386449be06f68f35671233cff4dd483455f",
+      "display_date": "Dec 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "Intermediate Docker",
+      "issuer": "DataCamp",
+      "date": "2026-12-08",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/46b40fb7d143aafbd24d217e0a12f749db1c2ae8",
+      "display_date": "Dec 2026",
+      "featured": false,
+      "topic": "Docker & Kubernetes"
+    },
+    {
+      "name": "Introduction to Kubernetes",
+      "issuer": "DataCamp",
+      "date": "2026-12-08",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/7355fd3b02e92abd22ca04cf849b13db2bc44dad",
+      "display_date": "Dec 2026",
+      "featured": false,
+      "topic": "Docker & Kubernetes"
+    },
+    {
+      "name": "Introduction to Docker",
+      "issuer": "DataCamp",
+      "date": "2026-12-08",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/b3a3b488ffc96ab569e982661eb076a8e3e97405",
+      "display_date": "Dec 2026",
+      "featured": false,
+      "topic": "Docker & Kubernetes"
+    },
+    {
+      "name": "Data Preparation in Power BI",
+      "issuer": "DataCamp",
+      "date": "2026-11-18",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/1713b127a7be245bb49eca9f22b8dd24c3f90c3f",
+      "display_date": "Nov 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "Data Modeling in Power BI",
+      "issuer": "DataCamp",
+      "date": "2026-11-18",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/d93a152ebc927b1db18eb7223bc6ea956886a48b",
+      "display_date": "Nov 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "Data Visualization in Power BI",
+      "issuer": "DataCamp",
+      "date": "2026-11-17",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/23aa6a5ffa8d4071d8306479ace01365f9cc1a0b",
+      "display_date": "Nov 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "Containerization and Virtualization Concepts",
+      "issuer": "DataCamp",
+      "date": "2026-10-28",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/e68d0c85dde0fee0032072be4e93fb802183134b",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Docker & Kubernetes"
+    },
+    {
+      "name": "Intermediate GitHub Concepts",
+      "issuer": "DataCamp",
+      "date": "2026-10-28",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/f8b20bff11e176495ef5d520e2113a13362a65ad",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Git & GitHub"
+    },
+    {
+      "name": "Introduction to GitHub Concepts",
+      "issuer": "DataCamp",
+      "date": "2026-10-27",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/6fde7660f184f926e7faf3ce05380f303d1be16d",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Git & GitHub"
+    },
+    {
+      "name": "Intermediate Git",
+      "issuer": "DataCamp",
+      "date": "2026-10-22",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/e4f89df3193e7ef2439d240cc14ac50de9aa8e6e",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Git & GitHub"
+    },
+    {
+      "name": "Introduction to Git",
+      "issuer": "DataCamp",
+      "date": "2026-10-19",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/632a2743fe5a6b4af50e17afecb324cbcd686b36",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Git & GitHub"
+    },
+    {
+      "name": "Claude Code 101",
+      "issuer": "DataCamp",
+      "date": "2026-10-19",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/5cadeb9ce4177204e7309ea85bb845939cbee608",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "AI"
+    },
+    {
+      "name": "Introduction to Power BI",
+      "issuer": "DataCamp",
+      "date": "2026-10-06",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/145d451e56d1c4d5fab45ff6558bfc981052c615",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "Introduction to Excel",
+      "issuer": "DataCamp",
+      "date": "2026-10-05",
+      "url": "https://www.datacamp.com/statement-of-accomplishment/course/648bb5ee40ecc6b2ed5144a6b0f4bf208a5f9948",
+      "display_date": "Oct 2026",
+      "featured": false,
+      "topic": "Power BI & Excel"
+    },
+    {
+      "name": "AWS Academy Graduate – Microservices and CI/CD Pipeline Builder",
+      "issuer": "AWS Academy",
+      "date": "2026-05-12",
+      "url": "https://www.credly.com/badges/b7c261b9-6754-4381-8667-2017866a2f91",
+      "display_date": "May 2026",
+      "kind": "Training badge (Credly)",
+      "featured": true
+    },
+    {
+      "name": "AI Foundations: How Artificial Intelligence Works",
+      "issuer": "IBM · Coursera",
+      "date": "2025-07-13",
+      "url": "https://www.coursera.org/account/accomplishments/verify/GOCIBKR3T9IK",
+      "display_date": "Jul 2025",
+      "featured": false,
+      "topic": "AI"
+    },
+    {
+      "name": "Design Prompts for Everyday Work Tasks",
+      "issuer": "Google · Coursera",
+      "date": "2025-07-06",
+      "url": "https://www.coursera.org/account/accomplishments/verify/Q7ZY8QUWY7M7",
+      "display_date": "Jul 2025",
+      "featured": false,
+      "topic": "AI"
+    },
+    {
+      "name": "Start Writing Prompts like a Pro",
+      "issuer": "Google · Coursera",
+      "date": "2025-07-06",
+      "url": "https://www.coursera.org/account/accomplishments/verify/XQM85KK4W1LW",
+      "display_date": "Jul 2025",
+      "featured": false,
+      "topic": "AI"
+    },
+    {
+      "name": "Global Shared Learning: Classroom (COIL)",
+      "issuer": "Tecnológico de Monterrey",
+      "date": "2026-06",
+      "url": null,
+      "kind": "International collaboration",
+      "featured": true,
+      "display_date": "Jun 2026",
+      "note": "Power factor analyzer for the Kiin Energy case, binational team of 7. Credential ID 1546-43."
+    },
+    {
+      "name": "B2 First (FCE)",
+      "issuer": "Cambridge English",
+      "date": "2023-05-17",
+      "url": null,
+      "kind": "English certificate",
+      "featured": true,
+      "display_date": "2023",
+      "note": "Grade B"
+    }
+  ]
+}
