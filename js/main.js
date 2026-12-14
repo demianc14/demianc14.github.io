@@ -47,19 +47,42 @@ function initLightbox() {
   const dlg = document.getElementById('lightbox');
   const img = document.getElementById('lightboxImg');
   const cap = document.getElementById('lightboxCap');
-  let opener = null;
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.screenshot');
-    if (!btn) return;
-    opener = btn;
+  const count = document.getElementById('lightboxCount');
+  const prev = document.getElementById('lightboxPrev');
+  const next = document.getElementById('lightboxNext');
+  let group = [];
+  let index = 0;
+  const show = (i) => {
+    index = (i + group.length) % group.length;
+    const btn = group[index];
     img.src = btn.dataset.full;
     img.alt = btn.querySelector('img')?.alt || '';
     cap.textContent = btn.dataset.caption || '';
+    const many = group.length > 1;
+    count.textContent = many ? `${index + 1} / ${group.length}` : '';
+    prev.hidden = !many;
+    next.hidden = !many;
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.screenshot');
+    if (!btn) return;
+    // Grupo = capturas del mismo informe o proyecto.
+    const scope = btn.closest('.screenshots, .media-grid') || btn.parentElement;
+    group = [...scope.querySelectorAll('.screenshot')];
+    show(group.indexOf(btn));
     dlg.showModal();
+  });
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  dlg.addEventListener('keydown', (e) => {
+    if (group.length < 2) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
   });
   document.getElementById('lightboxClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); });
-  dlg.addEventListener('close', () => { img.src = 'data:,'; opener?.focus(); });
+  // Al cerrar, el foco vuelve a la última captura vista.
+  dlg.addEventListener('close', () => { img.src = 'data:,'; group[index]?.focus(); });
 }
 
 /* ---------- pestañas accesibles (plantilla) ---------- */
