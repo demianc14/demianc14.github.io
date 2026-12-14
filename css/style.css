@@ -110,6 +110,25 @@ section { padding: var(--s9) 0; }
 .tag-status { color: var(--warn); border-color: #e3c39b; background: var(--warn-wash); }
 .todo { display: inline-block; background: var(--warn-wash); color: var(--warn); border: 1px dashed var(--warn); border-radius: var(--r-sm); padding: 6px 10px; font-family: var(--mono); font-size: var(--fs-sm); }
 
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: calc(var(--header-h) + var(--s9)) 0 var(--s9); overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgb(22 24 29 / 0.09) 1px, transparent 0); background-size: 24px 24px; -webkit-mask-image: linear-gradient(105deg, transparent 35%, #000 75%); mask-image: linear-gradient(105deg, transparent 35%, #000 75%); pointer-events: none; }
+.hero-content { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s8); align-items: center; }
+.hero-text h1 { font-family: var(--serif); font-size: var(--fs-4xl); font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: var(--s3); }
+.hero-text .subtitle { font-family: var(--mono); font-size: var(--fs-sm); color: var(--muted); letter-spacing: 0.01em; margin-bottom: var(--s6); }
+.hero-text .lead { font-family: var(--serif); font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.65rem); line-height: 1.4; color: var(--ink); max-width: 30ch; margin-bottom: var(--s5); letter-spacing: -0.005em; }
+.hero-text .lead .proposes { text-decoration: underline dashed var(--line-strong) 1.5px; text-underline-offset: 0.22em; }
+.hero-text .lead .verifies { text-decoration: underline solid var(--accent) 2px; text-underline-offset: 0.22em; }
+.hero-text .profile { color: var(--muted); max-width: 58ch; margin-bottom: var(--s6); }
+.hero-buttons { display: flex; gap: var(--s3); flex-wrap: wrap; }
+.hero-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin-top: var(--s4); }
+.hero-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; font-size: var(--fs-sm); color: var(--ink); text-decoration: none; }
+.hero-links a:hover { color: var(--accent); }
+.hero-links .arr { font-family: var(--mono); font-weight: 400; color: var(--muted); }
+.hero-photo-wrap { justify-self: end; }
+.hero-photo { width: 300px; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--sunken); }
+.hero-coursework { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); max-width: 58ch; }
+
 /* ---------- Personal projects ---------- */
 .project-list { display: grid; gap: 28px; }
 .pcard { background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr; }
@@ -233,11 +252,8 @@ footer :focus-visible { outline-color: var(--night-accent); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-content { grid-template-columns: 1fr; text-align: center; gap: 28px; }
-  .hero-text .lead, .hero-text .profile { margin-left: auto; margin-right: auto; }
-  .hero-buttons { justify-content: center; }
-  .hero-photo-wrap { order: -1; }
-  .hero-photo { width: 180px; height: 180px; }
+  .hero-content { grid-template-columns: minmax(0, 1fr) 200px; gap: var(--s6); align-items: start; }
+  .hero-photo { width: 200px; }
   .pcard { grid-template-columns: 1fr; }
   .pcard-media { border-left: none; border-top: 1px solid var(--border); }
   .edu { grid-template-columns: 1fr; }
@@ -248,8 +264,12 @@ footer :focus-visible { outline-color: var(--night-accent); }
   .menu-toggle { display: inline-flex; }
   .nav-links a { min-height: 44px; width: 100%; }
   .nav-links .nav-cta { margin-left: 0; }
-  .hero { padding-top: 104px; }
-  .hero-text h1 { font-size: 2rem; }
+  .hero { padding: calc(var(--header-h) + var(--s7)) 0 var(--s8); }
+  .hero::before { -webkit-mask-image: linear-gradient(180deg, #000, transparent 45%); mask-image: linear-gradient(180deg, #000, transparent 45%); }
+  .hero-content { grid-template-columns: 1fr; gap: var(--s5); }
+  .hero-photo-wrap { order: -1; justify-self: start; }
+  .hero-photo { width: 112px; }
+  .hero-buttons .btn { flex: 1 1 auto; }
   section { padding: var(--s8) 0; }
   .section-title { font-size: var(--fs-2xl); }
   .section-subtitle { font-size: var(--fs-md); margin-bottom: var(--s6); }
