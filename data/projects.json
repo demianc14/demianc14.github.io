@@ -83,7 +83,8 @@
           "h": 1080
         }
       ],
-      "logo": "usfq.svg"
+      "logo": "usfq.svg",
+      "wide": true
     },
     {
       "id": "wc-predictor",

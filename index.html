@@ -86,7 +86,7 @@
     <div class="container">
       <h2 class="section-title">Projects</h2>
       <p class="section-subtitle">Each project says what problem it solves, how the result is checked, what the honest result is and where it falls short. Test status comes live from GitHub Actions.</p>
-      <div class="project-list" id="projectList">
+      <div class="proj-group" id="personal-projects" data-group="personal">
         <noscript><p class="noscript">The project list needs JavaScript. All repositories are on <a href="https://github.com/demianc14">github.com/demianc14</a>.</p></noscript>
       </div>
     </div>
@@ -236,6 +236,14 @@
       <p class="build">Static HTML, CSS and JavaScript, built from the IIN 2002 portfolio template.</p>
     </div>
   </footer>
+
+  <!-- ========== DETALLE DE PROYECTO ========== -->
+  <dialog class="detail" id="detail" aria-labelledby="detailTitle">
+    <div class="detail-panel">
+      <button class="detail-close" id="detailClose" type="button" autofocus aria-label="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div id="detailBody"></div>
+    </div>
+  </dialog>
 
   <!-- ========== LIGHTBOX ========== -->
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">

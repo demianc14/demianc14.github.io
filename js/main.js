@@ -124,41 +124,115 @@ function buildTabs(groupId, label, items, renderPanel) {
   return wrap;
 }
 
-/* ---------- proyectos personales ---------- */
-function renderProjects(projects) {
-  const root = document.getElementById('projectList');
-  if (!root) return;
-  root.replaceChildren(...projects.map((p) => {
-    const status = p.status ? el('span', { class: 'tag tag-status' }, p.status) : null;
-    const links = el('div', { class: 'links' },
-      p.live ? ext(p.live, 'Live', 'btn btn-primary btn-small') : null,
-      ext(p.repo, 'Repository'),
-      p.crosslink ? el('a', { href: p.crosslink.href, class: 'btn btn-outline btn-small' }, p.crosslink.label) : null,
-      p.ci ? el('a', { href: p.ci, class: 'ci-badge', target: '_blank', rel: 'noopener noreferrer' },
-        el('img', { src: `${p.ci}/badge.svg`, alt: `CI status for ${p.title} (live from GitHub Actions)`, width: 90, height: 20, loading: 'lazy' })) : null);
-    const row = (label, value, cls) => el('div', { class: `pcard-row${cls ? ` ${cls}` : ''}` }, el('dt', {}, label), el('dd', {}, value));
-    const body = el('div', { class: 'pcard-body' },
-      el('div', { class: 'pcard-head' },
-        el('h3', {}, p.title, status),
-        el('p', { class: 'tagline' }, p.tagline),
-        tags(p.stack)),
-      el('dl', { class: 'pcard-ledger' },
-        row('Problem', p.problem),
-        row('How it’s verified', p.verified),
-        row('Honest result', p.result, 'result'),
-        row('Limitation', p.limitation)),
-      el('p', { class: 'ai-note' }, p.ai_note),
-      links);
-    let media;
-    if (p.media.length) {
-      media = el('div', { class: 'pcard-media' },
-        el('div', { class: `media-grid${p.media.length === 1 ? ' single' : ''}` },
-          p.media.map((m) => shotButton({ thumb: m.src, full: m.src, still: m.still, alt: m.alt, caption: m.caption, w: m.w, h: m.h, tall: m.h > m.w * 1.3 }))));
-    } else {
-      media = el('div', { class: 'pcard-media empty' }, el('p', {}, 'Screenshots of the Power BI side of this case are in the ', el('a', { href: '#coursework' }, 'coursework section'), '.'));
-    }
-    return el('article', { class: 'pcard', id: `project-${p.id}` }, body, media);
+/* ---------- carrusel (scroll-snap, botones y teclado; sin autoplay) ---------- */
+const pad2 = (n) => String(n).padStart(2, '0');
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function carousel(root, { id, title, logo, label, cards }) {
+  const track = el('ol', { class: 'carousel-track', id: `${id}-track` }, cards.map((c, i) => {
+    c.setAttribute('aria-label', `${i + 1} of ${cards.length}`);
+    return el('li', { class: 'carousel-slide' }, c);
   }));
+  const count = el('span', { class: 'carousel-count', 'aria-live': 'polite' }, `01 / ${pad2(cards.length)}`);
+  const arrow = (dir) => {
+    const b = el('button', { type: 'button', class: 'carousel-btn', 'aria-controls': track.id, 'aria-label': `${dir < 0 ? 'Previous' : 'Next'}: ${title}` });
+    b.innerHTML = `<svg width="20" height="20" aria-hidden="true"><use href="assets/logos/icons.svg#i-chevron-${dir < 0 ? 'left' : 'right'}"/></svg>`;
+    b.addEventListener('click', () => go(dir));
+    return b;
+  };
+  const prev = arrow(-1);
+  const next = arrow(1);
+  const viewport = el('div', { class: 'carousel', role: 'region', 'aria-roledescription': 'carousel', 'aria-label': label || title, tabindex: '0' }, track);
+  const step = () => { const s = track.children[0]; return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 1; };
+  const current = () => Math.round(viewport.scrollLeft / step());
+  const go = (dir) => viewport.scrollBy({ left: dir * step(), behavior: reduceMotion() ? 'auto' : 'smooth' });
+  const update = () => {
+    const i = Math.min(current(), cards.length - 1);
+    count.textContent = `${pad2(i + 1)} / ${pad2(cards.length)}`;
+    prev.disabled = viewport.scrollLeft < 4;
+    next.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 4;
+  };
+  viewport.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  viewport.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  root.replaceChildren(
+    el('div', { class: 'group-head' },
+      el('div', { class: 'group-title' }, logoMark({ ...logo, name: title, size: 32 }), el('h3', {}, title), el('span', { class: 'group-n' }, `${cards.length}`)),
+      el('div', { class: 'carousel-controls' }, count, prev, next)),
+    viewport);
+  requestAnimationFrame(update);
+}
+
+/* ---------- tarjeta "pantalla" y diálogo de detalle ---------- */
+function screenCard({ n, logo, title, line, tags: tagList, media, actions, onDetail }) {
+  const detailBtn = el('button', { type: 'button', class: 'btn btn-outline btn-small' }, 'Details');
+  detailBtn.addEventListener('click', () => onDetail(detailBtn));
+  return el('article', { class: 'screen-card' },
+    el('div', { class: 'screen-media' }, media,
+      el('span', { class: 'screen-n', 'aria-hidden': 'true' }, pad2(n))),
+    el('div', { class: 'screen-body' },
+      el('div', { class: 'screen-top' }, logo, el('h4', {}, title)),
+      line ? el('p', { class: 'screen-line' }, line) : null,
+      tagList && tagList.length ? el('div', { class: 'tag-list' }, tagList.map((t) => el('span', { class: 'tag' }, t))) : null,
+      el('div', { class: 'screen-actions' }, detailBtn, actions)));
+}
+function cardMedia(src, alt, w, h) {
+  return el('img', { src, alt, loading: 'lazy', decoding: 'async', width: w || 640, height: h || 400 });
+}
+function openDetail(content, opener) {
+  const dlg = document.getElementById('detail');
+  document.getElementById('detailBody').replaceChildren(content);
+  dlg.showModal();
+  dlg.querySelector('.detail-panel').scrollTop = 0;
+  dlg.addEventListener('close', () => requestAnimationFrame(() => opener?.focus()), { once: true });
+}
+function initDetail() {
+  const dlg = document.getElementById('detail');
+  document.getElementById('detailClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+}
+const ciBadge = (p) => p.ci ? el('a', { href: p.ci, class: 'ci-badge', target: '_blank', rel: 'noopener noreferrer' },
+  el('img', { src: `${p.ci}/badge.svg`, alt: `CI status for ${p.title} (live from GitHub Actions)`, width: 90, height: 20, loading: 'lazy' })) : null;
+
+/* ---------- proyectos personales ---------- */
+function projectDetail(p) {
+  const row = (label, value, cls) => el('div', { class: `pcard-row${cls ? ` ${cls}` : ''}` }, el('dt', {}, label), el('dd', {}, value));
+  return el('article', { class: 'detail-content' },
+    el('div', { class: 'detail-head' }, logoMark({ ...p, name: p.title, size: 36 }), el('h3', { id: 'detailTitle' }, p.title)),
+    el('p', { class: 'tagline' }, p.tagline),
+    tags(p.stack),
+    el('dl', { class: 'pcard-ledger' },
+      row('Problem', p.problem),
+      row('How it’s verified', p.verified),
+      row('Honest result', p.result, 'result'),
+      row('Limitation', p.limitation)),
+    el('p', { class: 'ai-note' }, p.ai_note),
+    el('div', { class: 'media-grid' },
+      p.media.map((m) => shotButton({ thumb: m.src, full: m.src, still: m.still, alt: m.alt, caption: m.caption, w: m.w, h: m.h, tall: m.h > m.w * 1.3 }))),
+    el('div', { class: 'links' },
+      p.live ? ext(p.live, 'Live', 'btn btn-primary btn-small') : null,
+      ext(p.repo, 'Repository'), ciBadge(p)));
+}
+function renderProjects(projects) {
+  const root = document.getElementById('personal-projects');
+  if (!root) return;
+  const cards = projects.map((p, i) => {
+    const m = p.media[0];
+    const reduce = reduceMotion();
+    return screenCard({
+      n: i + 1,
+      logo: logoMark({ ...p, name: p.title, size: 28, cls: 'logo-mark small' }),
+      title: p.title,
+      line: p.tagline,
+      media: cardMedia(m.still && reduce ? m.still : m.src, m.alt, m.w, m.h),
+      actions: [p.live ? ext(p.live, 'Live', 'btn btn-primary btn-small') : null, ext(p.repo, 'Repository'), ciBadge(p)],
+      onDetail: (opener) => openDetail(projectDetail(p), opener),
+    });
+  });
+  carousel(root, { id: 'personal', title: 'Personal Projects', logo: { logo: 'github.svg' }, cards });
 }
 
 /* ---------- curso IIN 2002 ---------- */
@@ -221,8 +295,8 @@ function renderCoursework(cw) {
 /* ---------- logos ---------- */
 const LOGO = 'assets/logos/';
 // Logo de marca (archivo local), icono genérico del sprite o monograma de texto.
-function logoMark({ logo, icon, monogram, name, size = 40, cls = 'logo-mark' }) {
-  if (logo) return el('span', { class: cls }, el('img', { src: LOGO + logo, alt: '', width: size, height: size, loading: 'lazy', decoding: 'async' }));
+function logoMark({ logo, icon, monogram, name, size = 40, cls = 'logo-mark', wide }) {
+  if (logo) return el('span', { class: wide ? `${cls} is-wide` : cls }, el('img', { src: LOGO + logo, alt: '', width: size, height: size, loading: 'lazy', decoding: 'async' }));
   if (icon) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', size); svg.setAttribute('height', size);
@@ -314,11 +388,12 @@ function showError(id, err) {
 document.addEventListener('DOMContentLoaded', async () => {
   initNav();
   initLightbox();
+  initDetail();
   try {
     const data = await loadJSON('data/projects.json');
     renderProjects(data.projects);
     renderCoursework(data.coursework);
-  } catch (err) { showError('projectList', err); showError('powerbiTabs', err); }
+  } catch (err) { showError('personal-projects', err); showError('powerbiTabs', err); }
   try {
     renderSkills(await loadJSON('data/skills.json'));
   } catch (err) { showError('toolGrid', err); }
