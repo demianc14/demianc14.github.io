@@ -200,7 +200,8 @@ footer a { color: #93c5fd; }
   .hero-content { grid-template-columns: 1fr; text-align: center; gap: 28px; }
   .hero-text .lead, .hero-text .profile { margin-left: auto; margin-right: auto; }
   .hero-buttons { justify-content: center; }
-  .hero-photo { order: -1; width: 180px; height: 180px; }
+  .hero-photo-wrap { order: -1; }
+  .hero-photo { width: 180px; height: 180px; }
   .pcard { grid-template-columns: 1fr; }
   .pcard-media { border-left: none; border-top: 1px solid var(--border); }
   .edu { grid-template-columns: 1fr; }
