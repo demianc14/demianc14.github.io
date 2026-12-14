@@ -215,8 +215,7 @@
           "Two structured Excel tables: production and orders.",
           "Three months of records consolidated into one consistent format."
         ],
-        "shots": [],
-        "missing_shot": "Consolidated workbook screenshot",
+        "shots": [{"img": "excel-consolidado", "alt": "Excel table of consolidated orders with dates, customer, SKU, city, delivery status and revenue, cost and margin in US$", "caption": "Orders table"}],
         "xlsx": "downloads/Consolidado-pedidos-produccion.xlsx"
       }
     ]
