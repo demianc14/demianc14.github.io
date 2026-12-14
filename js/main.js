@@ -246,19 +246,18 @@ function renderCerts(data) {
 function initNav() {
   const toggle = document.getElementById('menuToggle');
   const links = document.getElementById('navLinks');
-  toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
+  const setOpen = (open) => {
+    links.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
+  };
+  toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && links.classList.contains('open')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); toggle.focus(); }
+    if (e.key === 'Escape' && links.classList.contains('open')) { setOpen(false); toggle.focus(); }
   });
-  links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open menu');
-  }));
+  links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  window.matchMedia('(min-width: 721px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   // Sección actual en el menú (aria-current), sin animación.
   const navMap = new Map([...links.querySelectorAll('a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
   if ('IntersectionObserver' in window) {
