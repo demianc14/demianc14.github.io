@@ -21,7 +21,6 @@ function el(tag, attrs = {}, ...children) {
 }
 const ext = (href, text, cls = 'btn btn-outline btn-small') =>
   el('a', { href, class: cls, target: '_blank', rel: 'noopener noreferrer' }, text);
-const todo = (text) => el('span', { class: 'todo' }, `TODO(demian): ${text}`);
 const tags = (list, extra) => el('div', { class: 'tag-list' }, extra, list.map((t) => el('span', { class: 'tag' }, t)));
 
 async function loadJSON(path) {

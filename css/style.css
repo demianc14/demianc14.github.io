@@ -163,7 +163,7 @@ section { padding: var(--section-y) 0; }
 .carousel-btn:hover:not(:disabled) { border-color: var(--ink); }
 .carousel-btn:active:not(:disabled) { transform: scale(0.96); }
 .carousel-btn:disabled { opacity: 0.4; cursor: default; }
-.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; padding: var(--s2) 2px var(--s4); margin: 0 -2px; border-radius: var(--r-md); }
+.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; padding: var(--s2) 0 var(--s4); border-radius: var(--r-md); }
 .carousel:focus-visible { outline-offset: 4px; }
 .carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--s5)) / 3); column-gap: var(--s5); }
 .carousel-slide { scroll-snap-align: start; display: flex; }
