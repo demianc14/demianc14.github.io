@@ -27,4 +27,5 @@ Pending work before and after publishing. Missing items on the page show a visib
 - Personal Finance Bot: the site uses the figures in the repo README (category 2 of 82). An earlier inventory said 2 of 83 and "33 of 35" for asking when it should; that last figure is no longer in the README and is not used.
 - The `.pbix` data models are compressed and were not inspected; check the data source paths in Power BI Desktop (File → Options → Data source settings).
 - Local check (14 Dec): Lighthouse mobile 99 / 100 / 100 / 100; no console errors; no horizontal overflow at 375, 768 and 1280 px; all 23 verification URLs open (DataCamp blocks scripts, so its 19 were opened in a browser).
+- Redesign check (14 Dec): Lighthouse mobile 100 / 100 / 100 / 100; no console errors; no horizontal overflow at 360, 768 and 1280 px; tabs, lightbox (previous/next, arrow keys, focus return) and mobile menu work by keyboard.
 - `prefers-reduced-motion` was not tested with the OS setting on.

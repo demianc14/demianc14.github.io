@@ -82,7 +82,7 @@ function initLightbox() {
   document.getElementById('lightboxClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); });
   // Al cerrar, el foco vuelve a la última captura vista.
-  dlg.addEventListener('close', () => { img.src = 'data:,'; group[index]?.focus(); });
+  dlg.addEventListener('close', () => { img.src = 'data:,'; const back = group[index]; requestAnimationFrame(() => back?.focus()); });
 }
 
 /* ---------- pestañas accesibles (plantilla) ---------- */
