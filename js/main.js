@@ -212,8 +212,8 @@ function renderCerts(data) {
     return el('details', { class: 'course-dropdown' },
       el('summary', {}, topic, ' ', el('span', { class: 'count' }, `(${list.length})`)),
       el('ul', { class: 'course-list' }, list.map((c) => el('li', {},
-        el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name),
-        ' ', el('span', { class: 'meta' }, `· ${c.issuer} · ${c.display_date}`)))));
+        c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name) : el('span', {}, c.name),
+        ' ', el('span', { class: 'meta' }, `· ${c.issuer} · ${c.display_date}${c.url ? '' : ' · no verification link'}`)))));
   }));
 }
 

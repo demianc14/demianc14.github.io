@@ -1,5 +1,5 @@
 {
-  "source": "HANDOFF.md §5 (14 Dec 2026)",
+  "source": "HANDOFF.md §5 (14 Dec 2026), plus Practical AI Skills for Everyone without a link (decision of 14 Dec 2026)",
   "certificates": [
     {
       "name": "Power BI Fundamentals",
@@ -228,6 +228,16 @@
       "featured": true,
       "display_date": "2023",
       "note": "Grade B"
+    },
+    {
+      "name": "Practical AI Skills for Everyone",
+      "issuer": "Google",
+      "date": "2025",
+      "url": null,
+      "display_date": "2025",
+      "featured": false,
+      "topic": "AI",
+      "note": "No verification link available"
     }
   ]
 }
