@@ -167,8 +167,7 @@
             "title": "D3 · Production report, March (cleaning in Power Query)",
             "es": "Informe de producción de marzo, con toda la limpieza en Power Query.",
             "insights": ["All data cleaning done in Power Query.", "Four pages (summary, production, quality, downtime and costs) with a page navigator."],
-            "shots": [],
-            "missing_shot": "D3 screenshot",
+            "shots": [{"img": "d3-produccion-marzo", "alt": "Production page of the March report: units by line and shift, by category and daily trend", "caption": "D3 Production page"}],
             "interactive": null,
             "pbix": "downloads/D3-MetalurgicaAndina-produccion-marzo.pbix"
           },
