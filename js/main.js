@@ -230,15 +230,15 @@ function renderCerts(data) {
       el('h3', {}, c.name),
       el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}`),
       c.note ? el('span', { class: 'note' }, c.note) : null,
-      c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, 'Verify credential ↗') : null)));
+      c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer', class: 'verify' }, 'Verify credential', el('span', { class: 'arr', 'aria-hidden': 'true' }, ' ↗')) : null)));
   const order = ['Power BI & Excel', 'AI', 'Docker & Kubernetes', 'Git & GitHub'];
   groups.replaceChildren(...order.map((topic) => {
     const list = certs.filter((c) => c.topic === topic);
     return el('details', { class: 'course-dropdown' },
-      el('summary', {}, topic, ' ', el('span', { class: 'count' }, `(${list.length})`)),
+      el('summary', {}, el('span', { class: 'topic' }, topic), el('span', { class: 'count' }, `(${list.length})`)),
       el('ul', { class: 'course-list' }, list.map((c) => el('li', {},
-        c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name) : el('span', {}, c.name),
-        ' ', el('span', { class: 'meta' }, `· ${c.issuer} · ${c.display_date}${c.url ? '' : ' · no verification link'}`)))));
+        c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name) : el('span', { class: 'name' }, c.name),
+        el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}${c.url ? '' : ' · no verification link'}`)))));
   }));
 }
 
