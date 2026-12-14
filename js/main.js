@@ -1,0 +1,255 @@
+// Portafolio V2 · Demian Cruz. Pinta proyectos, curso y certificados desde data/*.json.
+'use strict';
+
+const SITE_URL = 'https://demianc14.github.io/';
+const IMG = 'assets/img/';
+
+/* ---------- utilidades ---------- */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'text') node.textContent = v;
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+const ext = (href, text, cls = 'btn btn-outline btn-small') =>
+  el('a', { href, class: cls, target: '_blank', rel: 'noopener noreferrer' }, text);
+const todo = (text) => el('span', { class: 'todo' }, `TODO(demian): ${text}`);
+const tags = (list, extra) => el('div', { class: 'tag-list' }, extra, list.map((t) => el('span', { class: 'tag' }, t)));
+
+async function loadJSON(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
+}
+
+/* ---------- capturas y lightbox (plantilla) ---------- */
+function shotButton({ thumb, full, alt, caption, w, h, tall, still }) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src = still && reduce ? still : thumb;
+  const img = el('img', { src, alt, loading: 'lazy', decoding: 'async', width: w || 640, height: h || 400 });
+  const btn = el('button', { type: 'button', class: `screenshot${tall ? ' tall' : ''}`, 'data-full': still && reduce ? still : full, 'data-caption': caption || alt },
+    img, caption ? el('span', { class: 'cap' }, caption) : null);
+  btn.setAttribute('aria-label', `Enlarge: ${caption || alt}`);
+  return btn;
+}
+function courseShot(s) {
+  return shotButton({ thumb: `${IMG}${s.img}-thumb.webp`, full: `${IMG}${s.img}.webp`, alt: s.alt, caption: s.caption, w: 640, h: 360 });
+}
+function initLightbox() {
+  const dlg = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const cap = document.getElementById('lightboxCap');
+  let opener = null;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.screenshot');
+    if (!btn) return;
+    opener = btn;
+    img.src = btn.dataset.full;
+    img.alt = btn.querySelector('img')?.alt || '';
+    cap.textContent = btn.dataset.caption || '';
+    dlg.showModal();
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); });
+  dlg.addEventListener('close', () => { img.src = 'data:,'; opener?.focus(); });
+}
+
+/* ---------- pestañas accesibles (plantilla) ---------- */
+function buildTabs(groupId, label, items, renderPanel) {
+  const wrap = el('div', { class: 'projects-tabs', 'data-group': groupId });
+  const header = el('div', { class: 'tabs-header', role: 'tablist', 'aria-label': label });
+  wrap.append(header);
+  const buttons = [];
+  items.forEach((item, i) => {
+    const tabId = `${groupId}-tab-${item.id}`;
+    const panelId = `${groupId}-panel-${item.id}`;
+    const btn = el('button', { class: 'tab-button', type: 'button', role: 'tab', id: tabId, 'aria-controls': panelId,
+      'aria-selected': i === 0 ? 'true' : 'false', tabindex: i === 0 ? '0' : '-1' }, item.tab);
+    const panel = el('div', { class: 'tab-panel', id: panelId, role: 'tabpanel', 'aria-labelledby': tabId, tabindex: '0' }, renderPanel(item));
+    if (i !== 0) panel.hidden = true;
+    header.append(btn);
+    wrap.append(panel);
+    buttons.push(btn);
+  });
+  const select = (btn) => {
+    buttons.forEach((b) => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => select(btn));
+    btn.addEventListener('keydown', (e) => {
+      const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      const next = buttons[(keys[e.key] + buttons.length) % buttons.length];
+      select(next);
+      next.focus();
+    });
+  });
+  return wrap;
+}
+
+/* ---------- proyectos personales ---------- */
+function renderProjects(projects) {
+  const root = document.getElementById('projectList');
+  if (!root) return;
+  root.replaceChildren(...projects.map((p) => {
+    const status = p.status ? el('span', { class: 'tag tag-status' }, p.status) : null;
+    const links = el('div', { class: 'links' },
+      p.live ? ext(p.live, 'Live', 'btn btn-primary btn-small') : null,
+      ext(p.repo, 'Repository'),
+      p.crosslink ? el('a', { href: p.crosslink.href, class: 'btn btn-outline btn-small' }, p.crosslink.label) : null,
+      p.ci ? el('a', { href: p.ci, class: 'ci-badge', target: '_blank', rel: 'noopener noreferrer' },
+        el('img', { src: `${p.ci}/badge.svg`, alt: `CI status for ${p.title} (live from GitHub Actions)`, width: 90, height: 20, loading: 'lazy' })) : null);
+    const body = el('div', { class: 'pcard-body' },
+      el('h3', {}, p.title, status),
+      el('p', { class: 'tagline' }, p.tagline),
+      tags(p.stack),
+      el('dl', {},
+        el('dt', {}, 'Problem'), el('dd', {}, p.problem),
+        el('dt', {}, 'How it’s verified'), el('dd', {}, p.verified),
+        el('dt', {}, 'Honest result'), el('dd', { class: 'result' }, p.result),
+        el('dt', {}, 'Limitation'), el('dd', {}, p.limitation)),
+      el('p', { class: 'ai-note' }, p.ai_note),
+      links);
+    let media;
+    if (p.media.length) {
+      media = el('div', { class: 'pcard-media' },
+        el('div', { class: `media-grid${p.media.length === 1 ? ' single' : ''}` },
+          p.media.map((m) => shotButton({ thumb: m.src, full: m.src, still: m.still, alt: m.alt, caption: m.caption, w: m.w, h: m.h, tall: m.h > m.w * 1.3 }))));
+    } else {
+      media = el('div', { class: 'pcard-media empty' }, el('p', {}, 'Screenshots of the Power BI side of this case are in the ', el('a', { href: '#coursework' }, 'coursework section'), '.'));
+    }
+    return el('article', { class: 'pcard', id: `project-${p.id}` }, body, media);
+  }));
+}
+
+/* ---------- curso IIN 2002 ---------- */
+function publishNote(cw, interactive) {
+  return interactive
+    ? el('p', { class: 'publish-note' }, el('strong', {}, 'Publish to Web: '), cw.publish_note)
+    : el('p', { class: 'publish-note blocked' }, el('strong', {}, 'Interactive version: '), cw.blocked_note);
+}
+function pbiActions(item) {
+  return el('div', { class: 'project-actions' },
+    item.interactive ? ext(item.interactive, 'View interactive dashboard', 'btn btn-primary') : null,
+    item.pbix ? el('a', { href: item.pbix, class: 'btn btn-outline', download: true }, 'Download .pbix') : null,
+    !item.pbix && item.pbix_note ? el('span', { class: 'publish-note blocked', style: 'margin-top:0' }, item.pbix_note) : null);
+}
+function shotsBlock(item) {
+  if (item.shots.length) return el('div', { class: 'screenshots' }, item.shots.map(courseShot));
+  return el('div', { class: 'screenshots' }, el('div', { class: 'shot-missing' }, todo(item.missing_shot || 'screenshot')));
+}
+function header(item) {
+  return el('div', { class: 'project-header' },
+    el('h3', {}, item.title),
+    tags(item.tags),
+    el('p', { class: 'es', lang: 'es' }, item.es),
+    item.group ? el('p', { class: 'group-note' }, item.group) : null,
+    el('p', { class: 'project-desc' }, item.description),
+    item.insights ? el('ul', { class: 'project-insights' }, item.insights.map((t) => el('li', {}, t))) : null,
+    item.crosslink ? el('p', {}, el('a', { href: item.crosslink.href }, `${item.crosslink.label} →`)) : null);
+}
+function renderPowerBI(cw) {
+  return (item) => {
+    if (item.steps) {
+      return el('article', { class: 'project-card' }, header(item),
+        item.steps.map((s) => el('div', { class: 'series-step', id: `coursework-${s.id}` },
+          el('h4', {}, s.title),
+          el('p', { class: 'es', lang: 'es' }, s.es),
+          el('ul', { class: 'project-insights' }, s.insights.map((t) => el('li', {}, t))),
+          shotsBlock(s), pbiActions(s), publishNote(cw, s.interactive))));
+    }
+    return el('article', { class: 'project-card' }, header(item),
+      el('div', { class: 'project-body' }, shotsBlock(item), pbiActions(item), publishNote(cw, item.interactive)));
+  };
+}
+function renderExcel(item) {
+  const viewer = item.xlsx ? `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(SITE_URL + item.xlsx)}` : null;
+  return el('article', { class: 'project-card' }, header(item),
+    el('div', { class: 'project-body' }, shotsBlock(item),
+      el('div', { class: 'project-actions' },
+        viewer ? ext(viewer, 'View Excel file', 'btn btn-primary') : null,
+        item.xlsx ? el('a', { href: item.xlsx, class: 'btn btn-outline', download: true }, 'Download .xlsx') : todo(item.missing_file)),
+      el('p', { class: 'publish-note' }, el('strong', {}, 'Excel: '),
+        'The viewer is Microsoft’s Office Online, which opens the file hosted on this site. Coursework file, no macros.')));
+}
+function renderCoursework(cw) {
+  const pbi = document.getElementById('powerbiTabs');
+  const xl = document.getElementById('excelTabs');
+  if (pbi) pbi.replaceChildren(buildTabs('powerbi', 'Power BI reports', cw.powerbi, renderPowerBI(cw)));
+  if (xl) xl.replaceChildren(buildTabs('excel', 'Excel workbooks', cw.excel, renderExcel));
+}
+
+/* ---------- certificados ---------- */
+function renderCerts(data) {
+  const featured = document.getElementById('certFeatured');
+  const groups = document.getElementById('certGroups');
+  if (!featured || !groups) return;
+  const certs = data.certificates;
+  featured.replaceChildren(...certs.filter((c) => c.featured).map((c) =>
+    el('div', { class: 'cert-card' },
+      el('span', { class: 'kind' }, c.kind),
+      el('h3', {}, c.name),
+      el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}`),
+      c.note ? el('span', { class: 'note' }, c.note) : null,
+      c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, 'Verify credential ↗') : null)));
+  const order = ['Power BI & Excel', 'AI', 'Docker & Kubernetes', 'Git & GitHub'];
+  groups.replaceChildren(...order.map((topic) => {
+    const list = certs.filter((c) => c.topic === topic);
+    return el('details', { class: 'course-dropdown' },
+      el('summary', {}, topic, ' ', el('span', { class: 'count' }, `(${list.length})`)),
+      el('ul', { class: 'course-list' }, list.map((c) => el('li', {},
+        el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name),
+        ' ', el('span', { class: 'meta' }, `· ${c.issuer} · ${c.display_date}`)))));
+  }));
+}
+
+/* ---------- navegación ---------- */
+function initNav() {
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+}
+
+function showError(id, err) {
+  const node = document.getElementById(id);
+  if (node) node.replaceChildren(el('p', { class: 'noscript' }, 'This section could not be loaded. See ', el('a', { href: 'https://github.com/demianc14' }, 'my GitHub'), '.'));
+  console.error(err);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  initNav();
+  initLightbox();
+  try {
+    const data = await loadJSON('data/projects.json');
+    renderProjects(data.projects);
+    renderCoursework(data.coursework);
+  } catch (err) { showError('projectList', err); showError('powerbiTabs', err); }
+  try {
+    renderCerts(await loadJSON('data/certs.json'));
+  } catch (err) { showError('certFeatured', err); }
+  // Si se entró con un ancla a una sección pintada por JS, volver a saltar a ella.
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+});
