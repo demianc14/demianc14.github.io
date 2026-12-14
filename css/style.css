@@ -209,22 +209,23 @@ section { padding: var(--s9) 0; }
 .series-step .project-insights { margin-bottom: var(--s5); }
 
 /* ---------- Experience ---------- */
-.timeline { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
-.timeline-item { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; box-shadow: var(--shadow); }
-.timeline-item h3 { font-size: 1.12rem; color: var(--primary); }
-.timeline-item .org { font-weight: 600; color: var(--accent); }
-.timeline-item .date { font-size: 0.88rem; color: var(--text-light); margin-bottom: 8px; }
-.timeline-item ul { display: grid; gap: 6px; }
-.timeline-item li { position: relative; padding-left: 18px; }
-.timeline-item li::before { content: "•"; position: absolute; left: 4px; color: var(--accent); }
+.timeline { border-top: 1px solid var(--line); }
+.timeline .timeline-item { display: grid; grid-template-columns: 13rem minmax(0, 1fr); grid-template-areas: "date title" "date org" "date list"; column-gap: var(--s7); padding: var(--s6) 0; border-bottom: 1px solid var(--line); }
+.timeline .timeline-item h3 { grid-area: title; font-family: var(--serif); font-size: var(--fs-xl); letter-spacing: -0.01em; }
+.timeline .timeline-item .org { grid-area: org; color: var(--text); font-weight: 600; margin-bottom: var(--s3); }
+.timeline .timeline-item .date { grid-area: date; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); line-height: 1.6; padding-top: 6px; }
+.timeline .timeline-item ul { grid-area: list; display: grid; gap: var(--s2); max-width: 68ch; }
+.timeline .timeline-item li { position: relative; padding-left: var(--s5); }
+.timeline .timeline-item li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
 
 /* ---------- Skills ---------- */
-.skills { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; }
-.skill-main { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.skill-main span { background: var(--primary); color: #fff; font-weight: 700; padding: 10px 22px; border-radius: 999px; font-size: 1.05rem; }
-.skill-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--border); padding-top: 14px; }
-.skill-row h3 { font-size: 0.95rem; color: var(--primary); }
+.skills { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--s7); }
+.skill-main { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s6); padding-bottom: var(--s6); border-bottom: 1px solid var(--ink); margin-bottom: var(--s2); }
+.skill-main span { font-family: var(--serif); font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1; color: var(--ink); }
+.skill-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: var(--s4) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.skill-row h3 { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .skill-row p { color: var(--text); }
+.skill-row:last-child p { color: var(--muted); }
 
 /* ---------- Certifications ---------- */
 .edu { max-width: 860px; margin: 0 auto 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -319,7 +320,11 @@ footer :focus-visible { outline-color: var(--night-accent); }
   .tab-button::after { display: none; }
   .tab-button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
   .tab-button:focus-visible { outline-offset: 2px; }
-  .skill-row { grid-template-columns: 1fr; gap: 4px; }
+  .skill-row { grid-template-columns: 1fr; gap: var(--s1); }
+  .skills { grid-template-columns: 1fr; }
+  .timeline .timeline-item { grid-template-columns: 1fr; grid-template-areas: "title" "org" "date" "list"; }
+  .timeline .timeline-item .date { padding-top: 0; margin-bottom: var(--s3); }
+  .timeline .timeline-item .org { margin-bottom: 0; }
   .media-grid.single .screenshot.tall { max-width: 220px; }
 }
 
