@@ -4,7 +4,16 @@
       "id": "finance-bot",
       "title": "Personal Finance Bot",
       "tagline": "Telegram expense tracker where the LLM reads the message and the code checks every field.",
-      "stack": ["Python", "Gemini API", "Pydantic", "SQLite", "FastAPI", "n8n", "pytest", "mypy"],
+      "stack": [
+        "Python",
+        "Gemini API",
+        "Pydantic",
+        "SQLite",
+        "FastAPI",
+        "n8n",
+        "pytest",
+        "mypy"
+      ],
       "problem": "Log personal expenses in plain language (\"paid 18 for lunch\") without silent errors: a wrong amount or category that gets saved without anyone noticing.",
       "verified": "The LLM proposes; the code verifies. The amount must appear literally in the message, the category must exist in the catalogue, and nothing is saved until a person confirms it.",
       "result": "Evaluated against 104 hand-labelled messages with the production model (flash-lite): 0 silent errors on amount and date, 2 of 82 on category.",
@@ -13,14 +22,30 @@
       "repo": "https://github.com/demianc14/personal-finance-bot",
       "ci": "https://github.com/demianc14/personal-finance-bot/actions/workflows/ci.yml",
       "media": [
-        {"src": "assets/img/bot-mini-app-anim.webp", "still": "assets/img/bot-mini-app.webp", "alt": "Telegram Mini App: monthly budget pockets, a \"can I spend this?\" check, the expense form and the confirmation step", "caption": "Mini App walkthrough (synthetic data)", "w": 390, "h": 844}
-      ]
+        {
+          "src": "assets/img/bot-mini-app-anim.webp",
+          "still": "assets/img/bot-mini-app.webp",
+          "alt": "Telegram Mini App: monthly budget pockets, a \"can I spend this?\" check, the expense form and the confirmation step",
+          "caption": "Mini App walkthrough (synthetic data)",
+          "w": 390,
+          "h": 844
+        }
+      ],
+      "logo": "telegram.svg"
     },
     {
       "id": "rag-usfq",
       "title": "USFQ Academic Assistant (RAG)",
       "tagline": "Answers questions about university regulations with verified citations, and checks semester plans. In progress.",
-      "stack": ["Python", "SQLite FTS5", "SQL", "Gemini API", "Docker", "pytest", "mypy"],
+      "stack": [
+        "Python",
+        "SQLite FTS5",
+        "SQL",
+        "Gemini API",
+        "Docker",
+        "pytest",
+        "mypy"
+      ],
       "problem": "Answer students' questions about the regulations quoting the exact text, and propose semester plans without the LLM inventing prerequisites or credits.",
       "verified": "Every citation is checked against the source text; the assistant abstains when the evidence is missing; a deterministic checker re-verifies each proposed plan.",
       "result": "Retrieval: evidence in the top 5 for 28 of 30 questions (MRR 0.84), on the development set. Planning agent: 17 of 17 scenarios run as expected with a scripted client, not Gemini.",
@@ -29,17 +54,50 @@
       "repo": "https://github.com/demianc14/asistente-academico-usfq",
       "ci": "https://github.com/demianc14/asistente-academico-usfq/actions/workflows/ci.yml",
       "media": [
-        {"src": "assets/img/rag-respuesta.webp", "alt": "Terminal output: an answer with citations verified against the regulations", "caption": "Answer with verified citations (scripted client, in Spanish)", "w": 1200, "h": 720},
-        {"src": "assets/img/rag-abstencion.webp", "alt": "Terminal output: the assistant abstains because the evidence is not in the documents", "caption": "Abstention when the evidence is missing", "w": 1200, "h": 840},
-        {"src": "assets/img/agente-plan.webp", "alt": "Terminal output: the plan checker rejects an invented course and a missing prerequisite", "caption": "Plan checker rejecting an invented course", "w": 1200, "h": 960},
-        {"src": "assets/img/evaluacion.webp", "alt": "Terminal summary of the retrieval and agent evaluations", "caption": "Evaluation summary (development set; scripted client)", "w": 1200, "h": 1080}
-      ]
+        {
+          "src": "assets/img/rag-respuesta.webp",
+          "alt": "Terminal output: an answer with citations verified against the regulations",
+          "caption": "Answer with verified citations (scripted client, in Spanish)",
+          "w": 1200,
+          "h": 720
+        },
+        {
+          "src": "assets/img/rag-abstencion.webp",
+          "alt": "Terminal output: the assistant abstains because the evidence is not in the documents",
+          "caption": "Abstention when the evidence is missing",
+          "w": 1200,
+          "h": 840
+        },
+        {
+          "src": "assets/img/agente-plan.webp",
+          "alt": "Terminal output: the plan checker rejects an invented course and a missing prerequisite",
+          "caption": "Plan checker rejecting an invented course",
+          "w": 1200,
+          "h": 960
+        },
+        {
+          "src": "assets/img/evaluacion.webp",
+          "alt": "Terminal summary of the retrieval and agent evaluations",
+          "caption": "Evaluation summary (development set; scripted client)",
+          "w": 1200,
+          "h": 1080
+        }
+      ],
+      "logo": "usfq.svg"
     },
     {
       "id": "wc-predictor",
       "title": "Football Match Predictor",
       "tagline": "Daily forecasts for Europe's top five leagues and the Champions League, published before kick-off and scored afterwards.",
-      "stack": ["Python", "pandas", "Dixon-Coles", "GitHub Actions", "GitHub Pages", "pytest", "mypy"],
+      "stack": [
+        "Python",
+        "pandas",
+        "Dixon-Coles",
+        "GitHub Actions",
+        "GitHub Pages",
+        "pytest",
+        "mypy"
+      ],
       "problem": "Forecast matches and measure the forecasts honestly: every prediction is stored before the match and compared later with a baseline and with closing odds.",
       "verified": "Predictions go to an append-only file; an audit script checks every commit of that file, so the git history proves each row existed before the match.",
       "result": "As of 14 Dec 2026, over 312 matches: RPS 0.204 for the model vs 0.200 for the market (lower is better). The market wins.",
@@ -49,25 +107,22 @@
       "live": "https://demianc14.github.io/WC_predictor/",
       "ci": "https://github.com/demianc14/WC_predictor/actions/workflows/ci.yml",
       "media": [
-        {"src": "assets/img/wc-laliga-tabla.webp", "alt": "Web app: LaLiga projected table from 10,000 simulated seasons", "caption": "Projected table, LaLiga (web app in Spanish, 13 Dec 2026)", "w": 1280, "h": 1060},
-        {"src": "assets/img/wc-serie-a-mercado.webp", "alt": "Web app: Serie A walk-forward backtest, model against closing odds; the market scores better", "caption": "Model vs market, Serie A backtest: the market wins", "w": 1280, "h": 900}
-      ]
-    },
-    {
-      "id": "metalurgica-qc",
-      "title": "Metalúrgica Andina QC",
-      "status": "In progress",
-      "tagline": "The IIN 2002 production-quality case, rebuilt in code (Python and SQL) next to the Power BI reports.",
-      "stack": ["Python", "pandas", "SQLite", "SQL", "pytest"],
-      "problem": "Clean and analyse three months of production data with capture errors, leaving a written trail for every cleaning decision.",
-      "verified": "Automated tests, plus a consistency test that compares the Excel, pandas and SQL results.",
-      "result": "Work in progress. It complements the Power BI reports in the coursework section below.",
-      "limitation": "A class case with teaching data: these are not findings about a real company.",
-      "ai_note": "I directed and reviewed the development with Claude Code.",
-      "repo": "https://github.com/demianc14/MetalurgicaAndina_QC",
-      "ci": "https://github.com/demianc14/MetalurgicaAndina_QC/actions/workflows/ci.yml",
-      "crosslink": {"href": "#coursework", "label": "See the Power BI reports"},
-      "media": []
+        {
+          "src": "assets/img/wc-laliga-tabla.webp",
+          "alt": "Web app: LaLiga projected table from 10,000 simulated seasons",
+          "caption": "Projected table, LaLiga (web app in Spanish, 13 Dec 2026)",
+          "w": 1280,
+          "h": 1060
+        },
+        {
+          "src": "assets/img/wc-serie-a-mercado.webp",
+          "alt": "Web app: Serie A walk-forward backtest, model against closing odds; the market scores better",
+          "caption": "Model vs market, Serie A backtest: the market wins",
+          "w": 1280,
+          "h": 900
+        }
+      ],
+      "icon": "ball-football"
     }
   ],
   "coursework": {
@@ -76,12 +131,183 @@
     "blocked_note": "No public link: Publish to Web is disabled by the university's Power BI administrator for this report. Screenshots and the .pbix file are below.",
     "powerbi": [
       {
+        "id": "d1",
+        "tab": "D1",
+        "title": "Metalúrgica Andina – Orders and deliveries (6 months)",
+        "es": "Pedidos y entregas de seis meses.",
+        "tags": [
+          "Power BI",
+          "Power Query",
+          "Slicers",
+          "Report design"
+        ],
+        "description": "One of four reports on the same fictional metalworking plant, each adding a technique.",
+        "insights": [
+          "KPI cards, column and bar charts.",
+          "Date-range and category/city slicers."
+        ],
+        "shots": [
+          {
+            "img": "d1-pedidos-entregas",
+            "alt": "Orders and deliveries report: revenue by month, orders by delivery status, margin by city",
+            "caption": "D1 Orders and deliveries"
+          }
+        ],
+        "interactive": null,
+        "pbix": "downloads/D1-MetalurgicaAndina-pedidos-entregas.pbix",
+        "course_line": "Course project · IIN 2002, USFQ"
+      },
+      {
+        "id": "d2",
+        "tab": "D2",
+        "title": "Metalúrgica Andina – Quality and downtime (3 months)",
+        "es": "Calidad y paros de producción de tres meses.",
+        "tags": [
+          "Power BI",
+          "Power Query",
+          "Slicers",
+          "Report design"
+        ],
+        "description": "One of four reports on the same fictional metalworking plant, each adding a technique.",
+        "insights": [
+          "Matrix by line and shift with conditional formatting.",
+          "100% stacked bars for the quality mix by category.",
+          "Slicers for line, shift and category."
+        ],
+        "shots": [
+          {
+            "img": "d2-calidad-paros",
+            "alt": "Quality and downtime report: downtime by line and shift, defect rate matrix, quality mix",
+            "caption": "D2 Quality and downtime"
+          }
+        ],
+        "interactive": "https://app.powerbi.com/view?r=eyJrIjoiZjE1MDdmYTctMzBhZS00OWZhLWI2MjctMzc3NGZlYTczZGU0IiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9",
+        "pbix": "downloads/D2-MetalurgicaAndina-calidad-paros.pbix",
+        "course_line": "Course project · IIN 2002, USFQ"
+      },
+      {
+        "id": "d3",
+        "tab": "D3",
+        "title": "Metalúrgica Andina – Production report, March (cleaning in Power Query)",
+        "es": "Informe de producción de marzo, con toda la limpieza en Power Query.",
+        "tags": [
+          "Power BI",
+          "Power Query",
+          "Slicers",
+          "Report design"
+        ],
+        "description": "One of four reports on the same fictional metalworking plant, each adding a technique.",
+        "insights": [
+          "All data cleaning done in Power Query.",
+          "Four pages (summary, production, quality, downtime and costs) with a page navigator."
+        ],
+        "shots": [
+          {
+            "img": "d3-produccion-marzo",
+            "alt": "Production page of the March report: units by line and shift, by category and daily trend",
+            "caption": "D3 Production page"
+          }
+        ],
+        "interactive": null,
+        "pbix": "downloads/D3-MetalurgicaAndina-produccion-marzo.pbix",
+        "course_line": "Course project · IIN 2002, USFQ"
+      },
+      {
+        "id": "d4",
+        "tab": "D4",
+        "title": "Metalúrgica Andina – Production report, three months",
+        "es": "El mismo informe de D3, con tres meses de datos.",
+        "tags": [
+          "Power BI",
+          "Power Query",
+          "Slicers",
+          "Report design"
+        ],
+        "description": "One of four reports on the same fictional metalworking plant, each adding a technique.",
+        "insights": [
+          "The D3 report extended to three months of data.",
+          "Same four-page structure, with slicers on every page."
+        ],
+        "shots": [
+          {
+            "img": "d4-paros-costos",
+            "alt": "Downtime and costs page of the three-month production report",
+            "caption": "D4 Downtime and costs"
+          }
+        ],
+        "interactive": null,
+        "pbix": "downloads/D4-MetalurgicaAndina-produccion-3m.pbix",
+        "course_line": "Course project · IIN 2002, USFQ"
+      },
+      {
+        "id": "d5",
+        "tab": "D5 DAX & KPIs",
+        "title": "Metalúrgica Andina – DAX measures and KPIs",
+        "es": "Modelo estrella y medidas DAX para los indicadores de producción.",
+        "tags": [
+          "Power BI",
+          "Power Query",
+          "Star schema",
+          "DAX"
+        ],
+        "description": "Monthly production files combined from a folder, reshaped in Power Query and loaded into a star schema with a KPI layer in DAX.",
+        "insights": [
+          "Combine files from a folder and unpivot in Power Query.",
+          "Star schema data model.",
+          "DAX measures for % compliance, % defective, KPI status, running total and change vs previous month."
+        ],
+        "shots": [
+          {
+            "img": "d5-dax-kpis",
+            "alt": "KPI page with DAX measure cards and tables",
+            "caption": "DAX measures page"
+          }
+        ],
+        "interactive": "https://app.powerbi.com/view?r=eyJrIjoiYjczZTk2ODAtYWRmNy00YTliLTlkZjYtYTEwNTMwMDg0ZjQ1IiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9",
+        "pbix": "downloads/D5-MetalurgicaAndina-dax-kpis.pbix",
+        "course_line": "Course project · IIN 2002, USFQ"
+      },
+      {
+        "id": "d6",
+        "tab": "D6 Storytelling",
+        "title": "Metalúrgica Andina – Dashboard and data story",
+        "es": "Dashboard con una historia: qué línea y turno no cumple la meta de calidad.",
+        "tags": [
+          "Power BI",
+          "Storytelling",
+          "Conditional formatting",
+          "DAX"
+        ],
+        "description": "The production report closes with a story page that answers one question for management: which line and shift misses the quality target.",
+        "insights": [
+          "A single-message story page: headline, supporting cards, a trend against the target line and a written finding, context and action.",
+          "Matrix by line and shift that highlights the cells above the target.",
+          "Reuses the KPI measures from D5 across all report pages."
+        ],
+        "shots": [
+          {
+            "img": "d6-storytelling-linea3",
+            "alt": "Story page: quality by production line and shift against the target",
+            "caption": "Story page"
+          }
+        ],
+        "interactive": null,
+        "pbix": "downloads/D6-MetalurgicaAndina-storytelling.pbix",
+        "course_line": "Course project · IIN 2002, USFQ"
+      },
+      {
         "id": "d7",
         "tab": "D7 Bicycle sales",
         "title": "Bicicletas Patito – Sales, customers and profitability",
         "es": "Proyecto grupal (Grupo 8): análisis de ventas de una tienda de bicicletas.",
         "group": "Group project (Group 8). My part: the Customers and Geographic pages, the Executive summary, the advanced measures and the \"Rentabilidad (D. Cruz)\" page.",
-        "tags": ["Power BI", "DAX", "Time intelligence", "Bookmarks", "Group project"],
+        "tags": [
+          "Power BI",
+          "DAX",
+          "Time intelligence",
+          "Bookmarks",
+          "Group project"
+        ],
         "description": "Sales report for a bicycle retailer across products, customers, countries and years, built on a relational sales model.",
         "insights": [
           "Year-over-year DAX measures: previous-year sales and % change.",
@@ -90,97 +316,31 @@
           "Conditional formatting to highlight territories with more returns."
         ],
         "shots": [
-          {"img": "d7-resumen-ejecutivo", "alt": "Executive summary page: sales cards and trends", "caption": "Executive summary"},
-          {"img": "d7-detalle-clientes", "alt": "Customers page: sales and average ticket by customer", "caption": "Customers"},
-          {"img": "d7-analisis-geografico", "alt": "Geographic page: sales and return rate by country and territory", "caption": "Geographic analysis"},
-          {"img": "d7-rentabilidad-dcruz", "alt": "Profitability page: margin, sales share and profit per unit", "caption": "Profitability (my page)"}
+          {
+            "img": "d7-resumen-ejecutivo",
+            "alt": "Executive summary page: sales cards and trends",
+            "caption": "Executive summary"
+          },
+          {
+            "img": "d7-detalle-clientes",
+            "alt": "Customers page: sales and average ticket by customer",
+            "caption": "Customers"
+          },
+          {
+            "img": "d7-analisis-geografico",
+            "alt": "Geographic page: sales and return rate by country and territory",
+            "caption": "Geographic analysis"
+          },
+          {
+            "img": "d7-rentabilidad-dcruz",
+            "alt": "Profitability page: margin, sales share and profit per unit",
+            "caption": "Profitability (my page)"
+          }
         ],
         "interactive": "https://app.powerbi.com/view?r=eyJrIjoiYzIyMTMwYjgtOGU4My00ZGI2LWE1NzAtZDdlZTBlZDkxM2U5IiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9",
         "pbix": null,
-        "pbix_note": "The .pbix is shared group work and is not published."
-      },
-      {
-        "id": "d6",
-        "tab": "D6 Storytelling",
-        "title": "Metalúrgica Andina – Dashboard and data story",
-        "es": "Dashboard con una historia: qué línea y turno no cumple la meta de calidad.",
-        "tags": ["Power BI", "Storytelling", "Conditional formatting", "DAX"],
-        "description": "The production report closes with a story page that answers one question for management: which line and shift misses the quality target.",
-        "insights": [
-          "A single-message story page: headline, supporting cards, a trend against the target line and a written finding, context and action.",
-          "Matrix by line and shift that highlights the cells above the target.",
-          "Reuses the KPI measures from D5 across all report pages."
-        ],
-        "shots": [
-          {"img": "d6-storytelling-linea3", "alt": "Story page: quality by production line and shift against the target", "caption": "Story page"}
-        ],
-        "interactive": null,
-        "pbix": "downloads/D6-MetalurgicaAndina-storytelling.pbix"
-      },
-      {
-        "id": "d5",
-        "tab": "D5 DAX & KPIs",
-        "title": "Metalúrgica Andina – DAX measures and KPIs",
-        "es": "Modelo estrella y medidas DAX para los indicadores de producción.",
-        "tags": ["Power BI", "Power Query", "Star schema", "DAX"],
-        "description": "Monthly production files combined from a folder, reshaped in Power Query and loaded into a star schema with a KPI layer in DAX.",
-        "insights": [
-          "Combine files from a folder and unpivot in Power Query.",
-          "Star schema data model.",
-          "DAX measures for % compliance, % defective, KPI status, running total and change vs previous month."
-        ],
-        "shots": [
-          {"img": "d5-dax-kpis", "alt": "KPI page with DAX measure cards and tables", "caption": "DAX measures page"}
-        ],
-        "interactive": "https://app.powerbi.com/view?r=eyJrIjoiYjczZTk2ODAtYWRmNy00YTliLTlkZjYtYTEwNTMwMDg0ZjQ1IiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9",
-        "pbix": "downloads/D5-MetalurgicaAndina-dax-kpis.pbix"
-      },
-      {
-        "id": "d1-d4",
-        "tab": "D1–D4 Production series",
-        "title": "Metalúrgica Andina – Production report series (D1–D4)",
-        "es": "Serie de cuatro informes sobre pedidos, calidad, paros y costos de una metalúrgica.",
-        "tags": ["Power BI", "Power Query", "Slicers", "Report design"],
-        "description": "Four reports on the same fictional metalworking plant, each adding a technique. The code version of this case is in the Metalúrgica Andina QC project above.",
-        "crosslink": {"href": "#project-metalurgica-qc", "label": "See the code version"},
-        "steps": [
-          {
-            "id": "d1",
-            "title": "D1 · Orders and deliveries (6 months)",
-            "es": "Pedidos y entregas de seis meses.",
-            "insights": ["KPI cards, column and bar charts.", "Date-range and category/city slicers."],
-            "shots": [{"img": "d1-pedidos-entregas", "alt": "Orders and deliveries report: revenue by month, orders by delivery status, margin by city", "caption": "D1 Orders and deliveries"}],
-            "interactive": null,
-            "pbix": "downloads/D1-MetalurgicaAndina-pedidos-entregas.pbix"
-          },
-          {
-            "id": "d2",
-            "title": "D2 · Quality and downtime (3 months)",
-            "es": "Calidad y paros de producción de tres meses.",
-            "insights": ["Matrix by line and shift with conditional formatting.", "100% stacked bars for the quality mix by category.", "Slicers for line, shift and category."],
-            "shots": [{"img": "d2-calidad-paros", "alt": "Quality and downtime report: downtime by line and shift, defect rate matrix, quality mix", "caption": "D2 Quality and downtime"}],
-            "interactive": "https://app.powerbi.com/view?r=eyJrIjoiZjE1MDdmYTctMzBhZS00OWZhLWI2MjctMzc3NGZlYTczZGU0IiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9",
-            "pbix": "downloads/D2-MetalurgicaAndina-calidad-paros.pbix"
-          },
-          {
-            "id": "d3",
-            "title": "D3 · Production report, March (cleaning in Power Query)",
-            "es": "Informe de producción de marzo, con toda la limpieza en Power Query.",
-            "insights": ["All data cleaning done in Power Query.", "Four pages (summary, production, quality, downtime and costs) with a page navigator."],
-            "shots": [{"img": "d3-produccion-marzo", "alt": "Production page of the March report: units by line and shift, by category and daily trend", "caption": "D3 Production page"}],
-            "interactive": null,
-            "pbix": "downloads/D3-MetalurgicaAndina-produccion-marzo.pbix"
-          },
-          {
-            "id": "d4",
-            "title": "D4 · Production report, three months",
-            "es": "El mismo informe de D3, con tres meses de datos.",
-            "insights": ["The D3 report extended to three months of data.", "Same four-page structure, with slicers on every page."],
-            "shots": [{"img": "d4-paros-costos", "alt": "Downtime and costs page of the three-month production report", "caption": "D4 Downtime and costs"}],
-            "interactive": null,
-            "pbix": "downloads/D4-MetalurgicaAndina-produccion-3m.pbix"
-          }
-        ]
+        "pbix_note": "The .pbix is shared group work and is not published.",
+        "course_line": "Course project · IIN 2002, USFQ"
       }
     ],
     "excel": [
@@ -189,7 +349,13 @@
         "tab": "Workshop: Metalúrgica Andina",
         "title": "Metalúrgica Andina – Production and orders workshop (April–May)",
         "es": "Taller de Excel: limpieza, tablas dinámicas, costos, calidad, entregas y dashboard.",
-        "tags": ["Excel", "XLOOKUP", "Pivot tables", "Dynamic arrays", "Dashboard"],
+        "tags": [
+          "Excel",
+          "XLOOKUP",
+          "Pivot tables",
+          "Dynamic arrays",
+          "Dashboard"
+        ],
         "description": "Eight-part workshop on two months of production and order data with capture errors: clean it, analyse costs, quality and deliveries, and close with a dashboard and a conclusion.",
         "insights": [
           "Cleaning with TRIM, PROPER, IFS and XLOOKUP against the product catalogue.",
@@ -198,24 +364,44 @@
           "One-page dashboard and a written conclusion."
         ],
         "shots": [
-          {"img": "excel-p7-dashboard", "alt": "Excel dashboard: quality distribution by shift and order status", "caption": "Dashboard"},
-          {"img": "excel-p3-costos-tabla", "alt": "Excel table of cleaned production records with total cost per run", "caption": "Costs table"}
+          {
+            "img": "excel-p7-dashboard",
+            "alt": "Excel dashboard: quality distribution by shift and order status",
+            "caption": "Dashboard"
+          },
+          {
+            "img": "excel-p3-costos-tabla",
+            "alt": "Excel table of cleaned production records with total cost per run",
+            "caption": "Costs table"
+          }
         ],
-        "xlsx": "downloads/MetalurgicaAndina-taller-abril-mayo.xlsx"
+        "xlsx": "downloads/MetalurgicaAndina-taller-abril-mayo.xlsx",
+        "course_line": "Course project · IIN 2002, USFQ"
       },
       {
         "id": "excel-consolidado",
         "tab": "Consolidated orders & production",
         "title": "Consolidated orders and production, March–May 2026",
         "es": "Consolidado limpio de pedidos y producción, base para los informes de Power BI.",
-        "tags": ["Excel", "Data cleaning", "Excel tables"],
+        "tags": [
+          "Excel",
+          "Data cleaning",
+          "Excel tables"
+        ],
         "description": "Clean, consolidated production and order tables for March to May, prepared as the data source for the Power BI reports.",
         "insights": [
           "Two structured Excel tables: production and orders.",
           "Three months of records consolidated into one consistent format."
         ],
-        "shots": [{"img": "excel-consolidado", "alt": "Excel table of consolidated orders with dates, customer, SKU, city, delivery status and revenue, cost and margin in US$", "caption": "Orders table"}],
-        "xlsx": "downloads/Consolidado-pedidos-produccion.xlsx"
+        "shots": [
+          {
+            "img": "excel-consolidado",
+            "alt": "Excel table of consolidated orders with dates, customer, SKU, city, delivery status and revenue, cost and margin in US$",
+            "caption": "Orders table"
+          }
+        ],
+        "xlsx": "downloads/Consolidado-pedidos-produccion.xlsx",
+        "course_line": "Course project · IIN 2002, USFQ"
       }
     ]
   }
