@@ -218,6 +218,38 @@ function renderCoursework(cw) {
   if (xl) xl.replaceChildren(buildTabs('excel', 'Excel workbooks', cw.excel, renderExcel));
 }
 
+/* ---------- logos ---------- */
+const LOGO = 'assets/logos/';
+// Logo de marca (archivo local), icono genérico del sprite o monograma de texto.
+function logoMark({ logo, icon, monogram, name, size = 40, cls = 'logo-mark' }) {
+  if (logo) return el('span', { class: cls }, el('img', { src: LOGO + logo, alt: '', width: size, height: size, loading: 'lazy', decoding: 'async' }));
+  if (icon) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', size); svg.setAttribute('height', size);
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `${LOGO}icons.svg#i-${icon}`);
+    svg.append(use);
+    return el('span', { class: `${cls} is-icon` }, svg);
+  }
+  return el('span', { class: `${cls} is-monogram`, 'aria-hidden': 'true', title: name }, monogram || name.slice(0, 2));
+}
+
+/* ---------- habilidades ---------- */
+function renderSkills(data) {
+  const grid = document.getElementById('toolGrid');
+  const more = document.getElementById('toolMore');
+  if (!grid || !more) return;
+  grid.replaceChildren(...data.cards.map((c) => el('article', { class: 'tool-card' },
+    logoMark({ ...c, size: 40 }),
+    el('h3', {}, c.name),
+    c.extra ? el('p', { class: 'tool-extra' }, c.extra) : null,
+    el('p', { class: 'tool-use' }, c.use))));
+  more.replaceChildren(
+    el('h3', { class: 'visually-hidden' }, 'Other tools'),
+    el('ul', { class: 'chip-list', 'aria-label': 'Other tools' }, data.chips.map((t) => el('li', { class: 'chip' }, t))),
+    el('p', { class: 'tool-also' }, el('strong', {}, 'Also used, with AI assistance: '), data.also_used));
+}
+
 /* ---------- certificados ---------- */
 function renderCerts(data) {
   const featured = document.getElementById('certFeatured');
@@ -287,6 +319,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderProjects(data.projects);
     renderCoursework(data.coursework);
   } catch (err) { showError('projectList', err); showError('powerbiTabs', err); }
+  try {
+    renderSkills(await loadJSON('data/skills.json'));
+  } catch (err) { showError('toolGrid', err); }
   try {
     renderCerts(await loadJSON('data/certs.json'));
   } catch (err) { showError('certFeatured', err); }

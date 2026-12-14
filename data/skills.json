@@ -1,0 +1,17 @@
+{
+  "source": "INVENTARIO_PERSONAL.md §6 and projects.json; list approved by Demian on 14 Dec 2026",
+  "cards": [
+    {"name": "Python", "logo": "python.svg", "use": "Every personal project, typed with mypy and tested with pytest."},
+    {"name": "SQL", "icon": "database", "use": "Full-text search and prerequisite checks in the RAG assistant."},
+    {"name": "Power BI", "logo": "powerbi.svg", "extra": "DAX · Power Query", "use": "Course reports D1–D7: Power Query cleaning, data model and DAX measures."},
+    {"name": "Excel", "monogram": "XL", "use": "Data cleaning with XLOOKUP, pivot tables and a one-page dashboard."},
+    {"name": "Power Automate", "logo": "powerautomate.svg", "use": "Admissions validation flow at the Galápagos Science Center."},
+    {"name": "Git & GitHub", "logo": "github.svg", "use": "Version control, pull requests and CI in every repository."},
+    {"name": "n8n", "logo": "n8n.svg", "use": "Workflow version of the personal finance bot."},
+    {"name": "Gemini API", "logo": "googlegemini.svg", "use": "Structured extraction in the finance bot and answers in the RAG assistant."},
+    {"name": "Claude Code", "logo": "claude.svg", "use": "AI-assisted development that I direct and review."},
+    {"name": "Docker", "logo": "docker.svg", "use": "Containerised RAG assistant."}
+  ],
+  "chips": ["pandas", "FastAPI", "SQLite", "pytest", "mypy", "ruff", "GitHub Actions", "Google Apps Script", "Telegram bots", "scikit-learn"],
+  "also_used": "JavaScript, TypeScript, Java, C++, Go"
+}
