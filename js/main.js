@@ -113,15 +113,17 @@ function renderProjects(projects) {
       p.crosslink ? el('a', { href: p.crosslink.href, class: 'btn btn-outline btn-small' }, p.crosslink.label) : null,
       p.ci ? el('a', { href: p.ci, class: 'ci-badge', target: '_blank', rel: 'noopener noreferrer' },
         el('img', { src: `${p.ci}/badge.svg`, alt: `CI status for ${p.title} (live from GitHub Actions)`, width: 90, height: 20, loading: 'lazy' })) : null);
+    const row = (label, value, cls) => el('div', { class: `pcard-row${cls ? ` ${cls}` : ''}` }, el('dt', {}, label), el('dd', {}, value));
     const body = el('div', { class: 'pcard-body' },
-      el('h3', {}, p.title, status),
-      el('p', { class: 'tagline' }, p.tagline),
-      tags(p.stack),
-      el('dl', {},
-        el('dt', {}, 'Problem'), el('dd', {}, p.problem),
-        el('dt', {}, 'How it’s verified'), el('dd', {}, p.verified),
-        el('dt', {}, 'Honest result'), el('dd', { class: 'result' }, p.result),
-        el('dt', {}, 'Limitation'), el('dd', {}, p.limitation)),
+      el('div', { class: 'pcard-head' },
+        el('h3', {}, p.title, status),
+        el('p', { class: 'tagline' }, p.tagline),
+        tags(p.stack)),
+      el('dl', { class: 'pcard-ledger' },
+        row('Problem', p.problem),
+        row('How it’s verified', p.verified),
+        row('Honest result', p.result, 'result'),
+        row('Limitation', p.limitation)),
       el('p', { class: 'ai-note' }, p.ai_note),
       links);
     let media;
