@@ -201,8 +201,7 @@
           {"img": "excel-p7-dashboard", "alt": "Excel dashboard: quality distribution by shift and order status", "caption": "Dashboard"},
           {"img": "excel-p3-costos-tabla", "alt": "Excel table of cleaned production records with total cost per run", "caption": "Costs table"}
         ],
-        "xlsx": null,
-        "missing_file": "Workshop .xlsx (copy without the course instructions sheet)"
+        "xlsx": "downloads/MetalurgicaAndina-taller-abril-mayo.xlsx"
       },
       {
         "id": "excel-consolidado",
