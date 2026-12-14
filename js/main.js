@@ -290,26 +290,47 @@ function renderSkills(data) {
 }
 
 /* ---------- certificados ---------- */
+const issuerLogo = (issuer) => ({
+  DataCamp: { logo: 'datacamp.svg' },
+  'IBM · Coursera': { logo: 'coursera.svg' },
+  'Google · Coursera': { logo: 'google.svg' },
+  Google: { logo: 'google.svg' },
+})[issuer] || { monogram: issuer.slice(0, 2) };
+const TOPICS = [
+  { topic: 'Power BI & Excel', logo: { logo: 'powerbi.svg' } },
+  { topic: 'Docker & Kubernetes', logo: { logo: 'docker.svg' } },
+  { topic: 'Git & GitHub', logo: { logo: 'git.svg' } },
+  { topic: 'AI', logo: { monogram: 'AI' } },
+];
 function renderCerts(data) {
   const featured = document.getElementById('certFeatured');
   const groups = document.getElementById('certGroups');
   if (!featured || !groups) return;
   const certs = data.certificates;
-  featured.replaceChildren(...certs.filter((c) => c.featured).map((c) =>
-    el('div', { class: 'cert-card' },
-      el('span', { class: 'kind' }, c.kind),
-      el('h3', {}, c.name),
-      el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}`),
-      c.note ? el('span', { class: 'note' }, c.note) : null,
-      c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer', class: 'verify' }, 'Verify credential', el('span', { class: 'arr', 'aria-hidden': 'true' }, ' ↗')) : null)));
-  const order = ['Power BI & Excel', 'AI', 'Docker & Kubernetes', 'Git & GitHub'];
-  groups.replaceChildren(...order.map((topic) => {
+  const verify = (c) => c.url
+    ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer', class: 'verify' }, 'Verify credential',
+      el('span', { class: 'visually-hidden' }, `: ${c.name} (opens in a new tab)`))
+    : el('span', { class: 'no-verify' }, 'No public verification link');
+  featured.querySelector('noscript')?.remove();
+  featured.append(...certs.filter((c) => c.featured).map((c) => el('article', { class: 'cert-card' },
+    el('div', { class: 'cert-issuer' },
+      logoMark({ logo: c.logo, monogram: c.monogram, name: c.issuer, size: 36 }),
+      c.topic_logo ? logoMark({ logo: c.topic_logo, name: '', size: 24, cls: 'logo-mark topic' }) : null,
+      el('span', {}, c.issuer)),
+    el('p', { class: 'kind' }, c.kind),
+    el('h4', {}, c.name),
+    el('p', { class: 'meta' }, c.display_date),
+    c.note ? el('p', { class: 'note' }, c.note) : null,
+    verify(c))));
+  groups.replaceChildren(...TOPICS.map(({ topic, logo }) => {
     const list = certs.filter((c) => c.topic === topic);
     return el('details', { class: 'course-dropdown' },
-      el('summary', {}, el('span', { class: 'topic' }, topic), el('span', { class: 'count' }, `(${list.length})`)),
+      el('summary', {}, logoMark({ ...logo, name: topic, size: 28, cls: 'logo-mark small' }), el('span', { class: 'topic' }, topic), el('span', { class: 'count' }, `${list.length}`)),
       el('ul', { class: 'course-list' }, list.map((c) => el('li', {},
-        c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name) : el('span', { class: 'name' }, c.name),
-        el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}${c.url ? '' : ' · no verification link'}`)))));
+        logoMark({ ...issuerLogo(c.issuer), name: c.issuer, size: 24, cls: 'logo-mark tiny' }),
+        el('div', {},
+          c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name) : el('span', { class: 'name' }, c.name),
+          el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}${c.url ? '' : ' · no verification link'}`))))));
   }));
 }
 

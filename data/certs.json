@@ -8,7 +8,9 @@
       "url": "https://www.datacamp.com/statement-of-accomplishment/track/4303fad63aae6746eb24c6da3e8909088259c824",
       "display_date": "Dec 2026",
       "kind": "DataCamp Skill Track",
-      "featured": true
+      "featured": true,
+      "logo": "datacamp.svg",
+      "topic_logo": "powerbi.svg"
     },
     {
       "name": "Containerization and Virtualization",
@@ -17,7 +19,9 @@
       "url": "https://www.datacamp.com/statement-of-accomplishment/track/b2abfd73c6acd5824ffdc19c6a146f66f5eecd5c",
       "display_date": "Dec 2026",
       "kind": "DataCamp Skill Track",
-      "featured": true
+      "featured": true,
+      "logo": "datacamp.svg",
+      "topic_logo": "docker.svg"
     },
     {
       "name": "GitHub Foundations",
@@ -27,7 +31,9 @@
       "display_date": "Oct 2026",
       "kind": "DataCamp Skill Track",
       "featured": true,
-      "note": "DataCamp track built with GitHub; not the official GitHub certification"
+      "note": "DataCamp track built with GitHub; not the official GitHub certification",
+      "logo": "datacamp.svg",
+      "topic_logo": "github.svg"
     },
     {
       "name": "Case Study: Analyzing Customer Churn in Power BI",
@@ -180,7 +186,8 @@
       "url": "https://www.credly.com/badges/b7c261b9-6754-4381-8667-2017866a2f91",
       "display_date": "May 2026",
       "kind": "Training badge (Credly)",
-      "featured": true
+      "featured": true,
+      "logo": "aws-academy-badge.webp"
     },
     {
       "name": "AI Foundations: How Artificial Intelligence Works",
@@ -217,7 +224,8 @@
       "kind": "International collaboration",
       "featured": true,
       "display_date": "Jun 2026",
-      "note": "Power factor analyzer for the Kiin Energy case, binational team of 7. Credential ID 1546-43."
+      "note": "Power factor analyzer for the Kiin Energy case, binational team of 7. Credential ID 1546-43.",
+      "monogram": "TEC"
     },
     {
       "name": "B2 First (FCE)",
@@ -227,7 +235,8 @@
       "kind": "English certificate",
       "featured": true,
       "display_date": "2023",
-      "note": "Grade B"
+      "note": "Grade B",
+      "monogram": "C"
     },
     {
       "name": "Practical AI Skills for Everyone",

@@ -269,37 +269,52 @@ section { padding: var(--section-y) 0; }
 .tool-also strong { color: var(--text); font-weight: 600; }
 
 /* ---------- Certifications ---------- */
-.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); margin-bottom: var(--s8); }
-.edu .timeline-item { border-top: 1px solid var(--ink); padding-top: var(--s4); }
-.edu .timeline-item h3 { font-family: var(--sans); font-size: var(--fs-xl); letter-spacing: -0.01em; margin-bottom: var(--s1); }
-.edu .timeline-item .org { color: var(--text); font-weight: 600; }
-.edu .timeline-item .date { font-size: var(--fs-xs); color: var(--muted); margin-top: var(--s1); }
-.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s7); border-top: 1px solid var(--line); margin-bottom: var(--s8); }
-.cert-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kind kind" "name verify" "meta verify" "note note"; column-gap: var(--s4); align-items: start; padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
-.cert-card .kind { grid-area: kind; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 2px; }
-.cert-card h3 { grid-area: name; font-size: var(--fs-md); line-height: 1.35; }
-.cert-card .meta { grid-area: meta; font-size: var(--fs-sm); color: var(--muted); }
-.cert-card .note { grid-area: note; font-size: var(--fs-xs); color: var(--muted); margin-top: var(--s1); max-width: 52ch; }
-.cert-card .verify { grid-area: verify; align-self: center; display: inline-flex; align-items: center; min-height: 40px; font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; text-decoration: none; }
+.sub-title { font-size: var(--fs-xl); margin: 0 0 var(--s4); }
+.sub-title:not(:first-of-type) { margin-top: var(--s7); }
+.cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.cert-card { display: flex; flex-direction: column; gap: var(--s1); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--r-md); padding: var(--s5); box-shadow: var(--shadow-card); }
+.cert-issuer { display: flex; align-items: center; gap: var(--s2); min-height: 44px; margin-bottom: var(--s2); font-size: var(--fs-sm); font-weight: 600; color: var(--accent-strong); }
+.cert-issuer .logo-mark { width: 40px; height: 40px; }
+.cert-issuer .logo-mark img { width: 36px; height: 36px; }
+.cert-issuer .logo-mark.is-wide img { width: auto; height: 28px; }
+.cert-issuer .logo-mark.topic { width: 28px; height: 28px; }
+.cert-issuer .logo-mark.topic img { width: 24px; height: 24px; }
+.cert-issuer .logo-mark.is-monogram { width: 40px; height: 40px; font-size: 0.8rem; }
+.edu-card { grid-row: span 2; background: var(--nav-bg); border-color: var(--nav-bg); border-top-color: var(--night-accent); color: var(--night-text); justify-content: flex-start; }
+.edu-card .cert-issuer { color: #fff; flex-direction: column; align-items: flex-start; gap: var(--s3); margin-bottom: var(--s5); }
+.cert-card.edu-card .cert-issuer .logo-mark.is-wide { width: auto; height: auto; }
+.cert-card.edu-card .cert-issuer .logo-mark.is-wide img { width: auto; height: 48px; }
+.cert-card.edu-card .kind { color: var(--night-muted); }
+.cert-card.edu-card h4 { color: #fff; font-size: var(--fs-xl); }
+.cert-card.edu-card .meta { color: var(--night-text); }
+.cert-card .kind { font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.cert-card h4 { font-size: var(--fs-md); line-height: 1.35; }
+.cert-card .meta { font-size: var(--fs-sm); color: var(--muted); }
+.cert-card .note { font-size: var(--fs-xs); color: var(--muted); }
+.cert-card .verify { margin-top: auto; padding-top: var(--s2); display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); font-weight: 600; text-decoration: none; }
+.cert-card .verify::after { content: "↗"; margin-left: 4px; }
 .cert-card .verify:hover { text-decoration: underline; }
-.cert-card .verify .arr { font-weight: 400; }
-.cert-subhead { margin-bottom: var(--s4); }
+.cert-card .no-verify { margin-top: auto; padding-top: var(--s2); min-height: 44px; display: inline-flex; align-items: center; font-size: var(--fs-xs); color: var(--muted); }
 .course-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
 .course-dropdown { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .course-dropdown[open] { border-color: var(--line-strong); }
-.course-dropdown summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s2); min-height: 56px; padding: var(--s3) var(--s5); font-weight: 600; color: var(--ink); border-radius: var(--r-md); transition: background-color var(--t); }
+.course-dropdown summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s3); min-height: 60px; padding: var(--s3) var(--s5); font-weight: 600; color: var(--ink); border-radius: var(--r-md); transition: background-color var(--t); }
 .course-dropdown summary:hover { background: var(--paper); }
 .course-dropdown summary::-webkit-details-marker { display: none; }
-.course-dropdown summary::after { content: "+"; margin-left: auto; font-weight: 400; font-size: var(--fs-lg); color: var(--muted); }
+.course-dropdown summary::after { content: "+"; margin-left: auto; font-weight: 400; font-size: var(--fs-xl); color: var(--muted); }
 .course-dropdown[open] summary::after { content: "−"; }
-.course-dropdown .count { font-size: var(--fs-xs); font-weight: 400; color: var(--muted); }
+.course-dropdown .count { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); background: var(--sunken); border-radius: 999px; padding: 1px 8px; }
 .course-list { border-top: 1px solid var(--line); padding: var(--s1) var(--s5) var(--s3); }
-.course-list li { display: flex; flex-direction: column; padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.course-list li { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.course-list li > div { display: flex; flex-direction: column; }
 .course-list li:last-child { border-bottom: 0; }
 .course-list a { font-weight: 600; text-decoration: none; }
 .course-list a:hover { text-decoration: underline; }
 .course-list .name { font-weight: 600; color: var(--ink); }
 .course-list .meta { color: var(--muted); font-size: var(--fs-xs); }
+.logo-mark.tiny { width: 28px; height: 28px; margin-top: 2px; }
+.logo-mark.tiny img { width: 22px; height: 22px; }
+.logo-mark.tiny.is-monogram { font-size: 0.65rem; border-radius: 6px; }
 
 /* ---------- Contact & footer ---------- */
 .contact-section { background: var(--night); color: var(--night-text); }
@@ -353,11 +368,13 @@ footer :focus-visible { outline-color: var(--night-accent); }
 @media (max-width: 900px) {
   .hero-content { grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s6); align-items: center; }
   .carousel-track { grid-auto-columns: calc((100% - var(--s5)) / 2); }
-  .edu { grid-template-columns: 1fr; gap: var(--s5); }
   .about { grid-template-columns: 1fr; gap: var(--s6); }
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .exp-grid { grid-template-columns: 1fr; }
-  .cert-grid, .course-groups { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .edu-card { grid-row: auto; }
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-groups { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -388,8 +405,6 @@ footer :focus-visible { outline-color: var(--night-accent); }
   .detail-close { margin: calc(-1 * var(--s2)) calc(-1 * var(--s2)) 0 0; }
   .pcard-row { grid-template-columns: 1fr; gap: var(--s1); }
   .tool-card { padding: var(--s4); }
-  .cert-card { grid-template-columns: 1fr; grid-template-areas: "kind" "name" "meta" "note" "verify"; }
-  .cert-card .verify { justify-self: start; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
