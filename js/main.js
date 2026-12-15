@@ -55,7 +55,7 @@ function initLightbox() {
     index = (i + group.length) % group.length;
     const btn = group[index];
     img.src = btn.dataset.full;
-    img.alt = btn.querySelector('img')?.alt || '';
+    img.alt = btn.dataset.alt || btn.querySelector('img')?.alt || '';
     cap.textContent = btn.dataset.caption || '';
     const many = group.length > 1;
     count.textContent = many ? `${index + 1} / ${group.length}` : '';
@@ -130,9 +130,13 @@ function carousel(root, { id, title, logo, label, cards }) {
 function screenCard({ n, logo, title, course, line, tags: tagList, media, actions, onDetail }) {
   const detailBtn = el('button', { type: 'button', class: 'btn btn-outline btn-small' }, 'Details');
   detailBtn.addEventListener('click', () => onDetail(detailBtn));
+  // La imagen también abre el detalle con el ratón; con teclado se usa el botón "Details".
+  const mediaBox = el('div', { class: 'screen-media' }, media,
+    el('span', { class: 'screen-n', 'aria-hidden': 'true' }, pad2(n)),
+    el('span', { class: 'screen-hint', 'aria-hidden': 'true' }, 'Open details'));
+  mediaBox.addEventListener('click', () => onDetail(detailBtn));
   return el('article', { class: 'screen-card' },
-    el('div', { class: 'screen-media' }, media,
-      el('span', { class: 'screen-n', 'aria-hidden': 'true' }, pad2(n))),
+    mediaBox,
     el('div', { class: 'screen-body' },
       el('div', { class: 'screen-top' }, logo, el('h4', {}, title)),
       course ? el('p', { class: 'screen-course' }, course) : null,
@@ -301,6 +305,12 @@ const TOPICS = [
   { topic: 'Git & GitHub', logo: { logo: 'git.svg' } },
   { topic: 'AI', logo: { logo: 'claude.svg' } },
 ];
+// Escaneo del certificado (sin URL pública): se abre en el lightbox.
+function certView(c) {
+  const btn = el('button', { type: 'button', class: 'screenshot verify cert-view', 'data-full': `assets/certs/${c.image}`, 'data-alt': c.image_alt, 'data-caption': c.image_caption }, 'View certificate');
+  btn.setAttribute('aria-label', `View certificate: ${c.name}`);
+  return btn;
+}
 function renderCerts(data) {
   const featured = document.getElementById('certFeatured');
   const groups = document.getElementById('certGroups');
@@ -309,7 +319,7 @@ function renderCerts(data) {
   const verify = (c) => c.url
     ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer', class: 'verify' }, 'Verify credential',
       el('span', { class: 'visually-hidden' }, `: ${c.name} (opens in a new tab)`))
-    : el('span', { class: 'no-verify' }, 'No public verification link');
+    : c.image ? certView(c) : el('span', { class: 'no-verify' }, 'No public verification link');
   featured.querySelector('noscript')?.remove();
   featured.append(...certs.filter((c) => c.featured).map((c) => el('article', { class: 'cert-card' },
     el('div', { class: 'cert-issuer' },
@@ -331,6 +341,25 @@ function renderCerts(data) {
           c.url ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.name) : el('span', { class: 'name' }, c.name),
           el('span', { class: 'meta' }, `${c.issuer} · ${c.display_date}${c.url ? '' : ' · no verification link'}`))))));
   }));
+}
+
+/* ---------- brillo que sigue al cursor en las tarjetas ---------- */
+function initSpotlight() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || reduceMotion()) return;
+  const SEL = '.tool-card, .exp-card, .cert-card, .screen-card, .contact-card';
+  let frame = 0, last = null;
+  document.addEventListener('pointermove', (e) => {
+    last = e;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const card = last.target.closest?.(SEL);
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${last.clientX - r.left}px`);
+      card.style.setProperty('--my', `${last.clientY - r.top}px`);
+    });
+  }, { passive: true });
 }
 
 /* ---------- navegación ---------- */
@@ -374,6 +403,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initNav();
   initLightbox();
   initDetail();
+  initSpotlight();
   try {
     const data = await loadJSON('data/projects.json');
     renderProjects(data.projects);

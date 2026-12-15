@@ -225,7 +225,10 @@
       "featured": true,
       "display_date": "Jun 2026",
       "note": "Power factor analyzer for the Kiin Energy case, binational team of 7. Credential ID 1546-43.",
-      "logo": "tec-monterrey.webp"
+      "logo": "tec-monterrey.webp",
+      "image": "coil-tec-monterrey.webp",
+      "image_alt": "Certificate of participation from Tecnológico de Monterrey: Global Shared Learning: Classroom (COIL), 2026, folio 1546-43",
+      "image_caption": "COIL certificate of participation, Tecnológico de Monterrey, 2026"
     },
     {
       "name": "B2 First (FCE)",
@@ -236,7 +239,10 @@
       "featured": true,
       "display_date": "2023",
       "note": "Grade B",
-      "logo": "cambridge.webp"
+      "logo": "cambridge.webp",
+      "image": "cambridge-b2-first.webp",
+      "image_alt": "Cambridge English First Certificate in English: Grade B, CEFR level B2, overall score 174, exam 17 May 2023",
+      "image_caption": "Cambridge B2 First certificate. Reference and verification numbers are hidden here; the original is available on request."
     },
     {
       "name": "Practical AI Skills for Everyone",
