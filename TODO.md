@@ -4,8 +4,6 @@ Pending work before and after publishing. Missing items on the page show a visib
 
 ## Before publishing (blocking)
 
-- [ ] **Expected graduation date.** About me shows `TODO(demian): graduation date` (index.html, About facts).
-
 - [ ] **Corrected English CV.** Replace `downloads/CV_Demian_Cruz_EN.pdf` with the corrected version (LinkedIn `/in/demian-cruz-r/`, 2 pages). Then remove the `downloads/CV_*.pdf` line from `.gitignore` and commit it. Until then the CV is local only and the "Download CV" button gives 404 once published.
 - [ ] **Football predictor figure.** Re-read `data/processed/live.json` the day the site goes live and update the result and its date in `data/projects.json` (current text: 14 Dec 2026, n = 312, RPS 0.204 vs 0.200). Never pick a league where the model wins.
 - [ ] **Backup and replace V1.** Branch `v1-archive` and a tag on the current `demianc14.github.io`, then explicit OK before touching `main`. No force push.

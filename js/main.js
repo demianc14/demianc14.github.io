@@ -215,7 +215,7 @@ function courseActions(item, kind, small) {
 function courseDetail(item, kind, cw) {
   return el('article', { class: 'detail-content' },
     el('div', { class: 'detail-head' },
-      kind === 'excel' ? logoMark({ monogram: 'XL', name: 'Excel' }) : logoMark({ logo: 'powerbi.svg', name: 'Power BI', size: 36 }),
+      kind === 'excel' ? logoMark({ logo: 'excel.webp', name: 'Excel', size: 36 }) : logoMark({ logo: 'powerbi.svg', name: 'Power BI', size: 36 }),
       el('h3', { id: 'detailTitle' }, item.title)),
     el('p', { class: 'screen-course' }, item.course_line),
     tags(item.tags),
@@ -233,7 +233,7 @@ function courseDetail(item, kind, cw) {
 function renderCourse(cw) {
   const groups = [
     { id: 'powerbi', root: 'powerbi-projects', title: 'Power BI Projects', logo: { logo: 'powerbi.svg' }, items: cw.powerbi, kind: 'pbi' },
-    { id: 'excel', root: 'excel-projects', title: 'Excel Projects', logo: { monogram: 'XL' }, items: cw.excel, kind: 'excel' },
+    { id: 'excel', root: 'excel-projects', title: 'Excel Projects', logo: { logo: 'excel.webp' }, items: cw.excel, kind: 'excel' },
   ];
   for (const g of groups) {
     const root = document.getElementById(g.root);
@@ -243,7 +243,7 @@ function renderCourse(cw) {
       const [company, name] = item.title.includes(' – ') ? item.title.split(' – ') : ['', item.title];
       return screenCard({
         n: i + 1,
-        logo: g.kind === 'excel' ? logoMark({ monogram: 'XL', name: 'Excel', cls: 'logo-mark small' }) : logoMark({ logo: 'powerbi.svg', name: 'Power BI', size: 28, cls: 'logo-mark small' }),
+        logo: g.kind === 'excel' ? logoMark({ logo: 'excel.webp', name: 'Excel', size: 28, cls: 'logo-mark small' }) : logoMark({ logo: 'powerbi.svg', name: 'Power BI', size: 28, cls: 'logo-mark small' }),
         title: name,
         line: [company, item.group ? 'Group project (Group 8)' : null].filter(Boolean).join(' · '),
         course: item.course_line,
@@ -292,14 +292,14 @@ function renderSkills(data) {
 const issuerLogo = (issuer) => ({
   DataCamp: { logo: 'datacamp.svg' },
   'IBM · Coursera': { logo: 'coursera.svg' },
-  'Google · Coursera': { logo: 'google.svg' },
-  Google: { logo: 'google.svg' },
+  'Google · Coursera': { logo: 'google.webp' },
+  Google: { logo: 'google.webp' },
 })[issuer] || { monogram: issuer.slice(0, 2) };
 const TOPICS = [
   { topic: 'Power BI & Excel', logo: { logo: 'powerbi.svg' } },
   { topic: 'Docker & Kubernetes', logo: { logo: 'docker.svg' } },
   { topic: 'Git & GitHub', logo: { logo: 'git.svg' } },
-  { topic: 'AI', logo: { monogram: 'AI' } },
+  { topic: 'AI', logo: { logo: 'claude.svg' } },
 ];
 function renderCerts(data) {
   const featured = document.getElementById('certFeatured');
